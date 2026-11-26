@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Neurorehab Gist</title>
+  <meta name="description" content="Your daily dose of the movement neurorehabilitation literature. Picked by Sivakumar Balasubramanian. AI-assisted curation.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="alternate" type="application/rss+xml" title="Neurorehab Gist: daily issue" href="feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="Neurorehab Gist: one entry per paper" href="papers.xml">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body data-view="compact">
+  <header class="wrap">
+    <nav class="site-nav" aria-label="Sivakumar Balasubramanian">
+      <a class="brand" href="https://siva82kb.github.io">S. Balasubramanian</a>
+      <div class="nav-links">
+        <a href="https://siva82kb.github.io/research">Research</a>
+        <a href="https://siva82kb.github.io/publications">Publications</a>
+        <a href="https://siva82kb.github.io/teaching">Teaching</a>
+        <a href="https://siva82kb.github.io/writing">Writing</a>
+        <a href="https://siva82kb.github.io/about">About</a>
+        <a href="./" aria-current="page">Neurorehab Gist</a>
+      </div>
+    </nav>
+  </header>
+  <header class="masthead">
+    <div class="wrap">
+      
+      <div class="title-row">
+        <h1>NeuroRehab<span>Gist</span></h1>
+        <p class="tagline">Your daily dose of the movement<br>neurorehabilitation literature.</p>
+      </div>
+      <p class="credit">Picked by <b><a href="https://siva82kb.github.io">Sivakumar Balasubramanian</a></b> ·
+        <a href="http://biorehab.github.io">Biological Learning &amp; Rehabilitation Group</a> ·
+        Dept. of Bioengineering, CMC Vellore, India</p>
+      <p class="disclosure"><b>AI-assisted curation.</b> Every paper here is SB's yes. Claude AI
+        ranks the day's new papers and tags them from their abstracts; the choice is human.</p>
+      <p class="subscribe">
+        <a class="btn" href="feed.xml">RSS: daily issue</a>
+        <a class="btn ghost" href="papers.xml">RSS: one entry per paper</a>
+        <a href="#about">How to subscribe, and how this works</a>
+      </p>
+    </div>
+  </header>
+
+  <main class="wrap layout">
+    <div class="content">
+    <p class="summary"><span id="summary">Loading…</span> ·
+      <a href="cards.html" id="other-view">Card view</a></p>
+    <div id="issues"></div>
+
+    <section class="about" id="about">
+      <h2>Subscribe</h2>
+      <ul>
+        <li><b>Feed reader</b> (Feedly, Inoreader, NetNewsWire…): add <code>feed.xml</code> for one entry a day.</li>
+        <li><b>Zotero:</b> New Feed → From URL, with <code>papers.xml</code>. Each paper is then one click from your library.</li>
+      </ul>
+      <h2>How this works</h2>
+      <ul>
+        <li><b>Sources, searched every day:</b> PubMed, bioRxiv, medRxiv, arXiv, and engineering journals PubMed indexes
+          poorly (via Crossref and OpenAlex). If a source can't be reached on a day, that day's issue says so; its
+          papers arrive in a later issue.</li>
+        <li><b>Scope:</b> movement-related neurorehabilitation: upper and lower limb, gait, balance, robotics, sensors,
+          stimulation, movement analysis. No speech, cognitive or other non-motor rehabilitation, and no policy papers.</li>
+        <li><b>Selection:</b> Sivakumar Balasubramanian reads each day's candidates and says yes or no. Only the yeses appear here.
+          It reflects one researcher's taste and is not a systematic or complete record of the field.</li>
+        <li><b>Tags</b> (study type, sample size, population, body area) are assigned by Claude from the title and
+          abstract only, so they can be wrong. Abstracts are not reproduced; follow the link for the paper.</li>
+      </ul>
+    </section>
+    </div>
+    <aside class="side" aria-label="Filter the papers">
+    <form class="filters" id="filters" onsubmit="return false">
+      <div class="quick" id="quick">
+        <button type="button" data-range="today">Latest issue</button>
+        <button type="button" data-range="7">Last 7 days</button>
+        <button type="button" data-range="30">Last 30 days</button>
+        <button type="button" data-range="all">All</button>
+      </div>
+      <label>From <input type="date" id="from"></label>
+      <label>To <input type="date" id="to"></label>
+      <label class="wide">Topic
+        <select id="topic">
+          <option value="">All topics</option>
+          <option>Neurorehabilitation (motor)</option><option>Rehabilitation robotics</option><option>Sensor-based systems</option><option>Functional electrical stimulation</option><option>Quantitative movement analysis</option><option>Neurorehabilitation science</option><option>Neurorehabilitation engineering and technology</option><option>Precision neurorehabilitation</option><option>Causal inference in neurorehabilitation</option>
+        </select>
+      </label>
+      <label class="wide">Search <input type="search" id="q" placeholder="Title, author, journal or tag"></label>
+    </form>
+    </aside>
+  </main>
+
+  <footer class="wrap foot">
+    <span id="generated"></span>
+    <span>Neurorehab Gist · <a href="https://siva82kb.github.io">Sivakumar Balasubramanian</a></span>
+  </footer>
+  <script src="site.js"></script>
+</body>
+</html>
