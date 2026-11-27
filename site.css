@@ -45,7 +45,14 @@ p { margin: 0; }
 .credit b { font-weight: 600; color: var(--ink); }
 .disclosure { margin-bottom: 20px; padding: 12px 16px; background: var(--soft); border-left: 3px solid var(--accent); border-radius: 4px; font-size: 14.5px; color: var(--muted); }
 .disclosure b { color: var(--ink); }
-.subscribe { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; font-size: 14px; font-weight: 600; }
+.subscribe { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 8px; font-size: 14px; font-weight: 600; }
+/* One per way to follow: an icon and a word. */
+.way { display: inline-flex; align-items: center; gap: 7px; padding: 8px 13px; border: 1px solid var(--rule); border-radius: 4px; color: var(--ink); text-decoration: none; }
+.way svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; color: var(--accent); }
+.way:hover { border-color: var(--accent); color: var(--accent); }
+.way.primary { background: var(--btn); border-color: var(--btn); color: var(--btn-ink); }
+.way.primary svg { color: inherit; }
+.way.primary:hover { opacity: 0.88; color: var(--btn-ink); }
 .btn { display: inline-block; font-size: 14px; font-weight: 600; text-decoration: none; padding: 10px 18px; border-radius: 4px; border: 1px solid var(--btn); background: var(--btn); color: var(--btn-ink); }
 .btn.ghost { background: transparent; color: var(--ink); border-color: var(--rule); }
 .btn:hover { opacity: 0.88; }
