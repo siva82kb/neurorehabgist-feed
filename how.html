@@ -172,7 +172,7 @@
       
   <button type="button" class="node by-code" id="node-list" data-step="list" aria-controls="step-list" aria-expanded="false">
     <span class="num">4</span>
-    <span class="text"><b>Build the day&#39;s list</b><span>Top 25 by score, plus 3 at random</span></span>
+    <span class="text"><b>Build the day&#39;s list</b><span>Top 40 by score, plus 3 at random</span></span>
     <span class="by">Code</span>
   </button>
   
@@ -181,18 +181,18 @@
         <h2>Build the day's list</h2>
         <p>The list is kept short enough to read properly in about fifteen minutes.</p>
         <ul>
-          <li><b>The top 25</b> new papers by Claude's score.</li>
+          <li><b>The top 40</b> new papers by Claude's score.</li>
           <li><b>Plus 3 picked at random</b> from everything below that line, unmarked. They
-            show how many good papers the scoring is missing.</li>
+            show how often the scoring ranks a good paper low.</li>
           <li><b>Conference proceedings are spread out.</b> EMBC and ICORR reach PubMed hundreds
-            of papers at a time. At most 8 a day join the list, best score first, and each
+            of papers at a time. At most 12 a day join the list, best score first, and each
             day's issue says a conference is still being reviewed until none are left.</li>
           <li><b>Shuffled,</b> so that tiredness does not fall on the same kind of paper every day.</li>
           <li><b>Scores hidden.</b> SB never sees the score, or which papers were the random ones.</li>
         </ul>
-        <p class="limit"><b>Limit.</b> This is the one place the AI affects what is published. On a day
-          with more than 25 new papers, those ranked lower are seen only if drawn at random.
-          The feed is SB's yeses among the papers SB was shown.</p>
+        <p class="limit"><b>Nothing is dropped.</b> A paper that does not make today's list waits and
+          competes again the next day, so SB sees every paper eventually. The AI's score decides only
+          the order, and so how long a low-ranked paper waits.</p>
       </section>
 
       
@@ -265,7 +265,7 @@
     <section class="about">
       <h2>In short</h2>
       <ul>
-        <li><b>What the AI decides:</b> the order of the day's candidates, and the tags.</li>
+        <li><b>What the AI decides:</b> the order in which SB reads the papers, and the tags.</li>
         <li><b>What the AI never decides:</b> which papers exist, and which are published.</li>
         <li><b>What a yes means:</b> SB thought the paper worth a look, from its abstract. Read the paper before relying on it.</li>
       </ul>
