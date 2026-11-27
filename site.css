@@ -122,3 +122,11 @@ code { font-family: var(--mono); font-size: 0.9em; padding: 2px 5px; border-radi
 .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; margin-top: 24px; padding-top: 28px; padding-bottom: 40px; font-size: 14px; color: var(--muted); }
 .foot::before { content: ""; flex-basis: 100%; border-top: 1px solid var(--rule); margin-bottom: 16px; }
 .foot a { color: var(--muted); }
+
+/* Missed paper box in About: DOI, name, and a button that opens the reader's mail program. */
+.about p { margin: 0 0 10px; }
+.suggest { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto; gap: 8px; margin: 0 0 12px; }
+.suggest input, .suggest button { height: 38px; min-width: 0; font: 14px var(--font); padding: 0 10px; border: 1px solid var(--rule); border-radius: 4px; background: var(--bg); color: var(--ink); }
+.suggest button { background: var(--btn); border-color: var(--btn); color: var(--btn-ink); font-weight: 600; cursor: pointer; }
+.suggest button:hover { opacity: 0.88; }
+@media (max-width: 600px) { .suggest { grid-template-columns: 1fr; } }

@@ -93,3 +93,26 @@ fetch("papers.json").then(r => r.json()).then(data => {
   }
   render();
 }).catch(() => { $("summary").textContent = "Could not load the papers. Please try again later."; });
+
+// Missed paper / feedback: open the reader's mail program with the message filled in. The
+// address is joined here from two halves in the page.
+(function () {
+  const form = document.getElementById("suggest");
+  if (!form) return;
+  const to = form.dataset.u + "@" + form.dataset.d;
+  const mail = (subject, body) => {
+    location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  };
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const doi = document.getElementById("s-doi").value.trim();
+    const name = document.getElementById("s-name").value.trim();
+    if (!doi) return;
+    mail(`[NRGist] Missed paper: ${doi}`,
+         `Paper: ${doi}\nSuggested by: ${name || "(not given)"}\n\nWhy it belongs (optional):\n`);
+  });
+  document.querySelectorAll(".fb-mail").forEach((a) => a.addEventListener("click", (e) => {
+    e.preventDefault();
+    mail("[NRGist] Feedback", "");
+  }));
+})();

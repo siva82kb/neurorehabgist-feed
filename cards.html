@@ -51,6 +51,7 @@
         
         <a class="way" href="papers.xml" title="Add this address in Zotero: New Feed, From URL"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h12L6 19h12"/></svg>Zotero</a>
         <a href="#about">How these work</a>
+        · <a href="#feedback">Missed a paper?</a>
       </p>
     </div>
   </header>
@@ -74,6 +75,18 @@
         <li><b>Zotero:</b> New Feed → From URL, with <a href="papers.xml"><code>papers.xml</code></a>. Each paper is then one click from your library.</li>
         <li><b>No sign-up:</b> bookmark this page; it is updated every day.</li>
       </ul>
+      
+      
+      <h2 id="feedback">Missed a paper? Feedback?</h2>
+      <p>Paste the DOI or link of a paper that should have been here. The button opens an email in your own
+        mail program, ready to send; nothing is sent from this page.</p>
+      <form class="suggest" id="suggest" data-u="siva82kb" data-d="cmcvellore.ac.in">
+        <input type="text" id="s-doi" placeholder="DOI or link to the paper" aria-label="DOI or link to the paper" required>
+        <input type="text" id="s-name" placeholder="Your name (optional)" aria-label="Your name (optional)">
+        <button type="submit">Email it</button>
+      </form>
+      <p>For anything else, <a href="#" class="fb-mail">send feedback by email</a>.</p>
+      
       <h2>How this works</h2>
       <ul>
         <li><b>Sources, searched every day:</b> PubMed, bioRxiv, medRxiv, arXiv, and engineering journals PubMed indexes
@@ -111,7 +124,7 @@
 
   <footer class="wrap foot">
     <span id="generated"></span>
-    <span>Neurorehab Gist · <a href="https://siva82kb.github.io">Sivakumar Balasubramanian</a></span>
+    <span><a href="#feedback">Feedback</a> · Neurorehab Gist · <a href="https://siva82kb.github.io">Sivakumar Balasubramanian</a></span>
   </footer>
   <script src="site.js"></script>
 </body>
