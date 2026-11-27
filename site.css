@@ -36,6 +36,7 @@ p { margin: 0; }
 .nav-links a { color: var(--muted); text-decoration: none; padding: 6px 0; }
 .nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--ink); }
 .nav-links a[aria-current="page"] { box-shadow: 0 2px 0 var(--accent); }
+.nav-links a.cv, .nav-links a.cv:hover { color: var(--accent-ink); background: var(--accent); padding: 9px 16px; border-radius: 4px; }
 
 /* Page head */
 .masthead { padding: 20px 0 36px; }
