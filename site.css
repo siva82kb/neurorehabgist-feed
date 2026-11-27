@@ -130,3 +130,66 @@ code { font-family: var(--mono); font-size: 0.9em; padding: 2px 5px; border-radi
 .suggest button { background: var(--btn); border-color: var(--btn); color: var(--btn-ink); font-weight: 600; cursor: pointer; }
 .suggest button:hover { opacity: 0.88; }
 @media (max-width: 600px) { .suggest { grid-template-columns: 1fr; } }
+
+/* ---------- How it works (how.html): a flowchart whose boxes open their details ---------- */
+:root { --by-code: #5b6672; --by-ai: #a15c00; --by-human: var(--accent); }
+@media (prefers-color-scheme: dark) { :root { --by-code: #9aa6b1; --by-ai: #e3b062; } }
+.by-code { --by: var(--by-code); } .by-ai { --by: var(--by-ai); } .by-human { --by: var(--by-human); }
+.how .back { margin-bottom: 14px; font-size: 14px; font-weight: 500; }
+.how .back a { color: var(--muted); text-decoration: none; }
+.how .back a:hover { color: var(--accent); }
+.how .lede { max-width: 720px; margin-top: 16px; font-size: 17px; color: var(--muted); }
+.funnel { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin-top: 22px; font-size: 14px; color: var(--muted); }
+.funnel b { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); margin-right: 4px; font-variant-numeric: tabular-nums; }
+.funnel span + span:not(.since)::before { content: "→"; margin-right: 14px; color: var(--rule); }
+.funnel .since { font-size: 13px; }
+.key { display: flex; flex-wrap: wrap; gap: 6px 22px; padding: 18px 0 22px; border-top: 1px solid var(--rule); font-size: 13px; color: var(--muted); }
+.key i, .node .by::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 7px; border-radius: 50%; background: var(--by); }
+
+.flow { position: relative; display: grid; grid-template-columns: 30px minmax(0, 1fr); }
+.loop { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; }
+.loop path { fill: none; stroke: var(--by-human); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+#loop-path { stroke-dasharray: 2 5; }
+.node { grid-column: 2; position: relative; display: flex; align-items: center; gap: 14px; width: 100%; padding: 13px 16px 13px 14px; text-align: left; font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--rule); border-left: 3px solid var(--by); border-radius: 6px; cursor: pointer; transition: border-color 0.15s, background 0.15s; }
+.node:not(:first-of-type) { margin-top: 26px; }
+/* The arrow from the box above. */
+.node:not(:first-of-type)::before { content: ""; position: absolute; left: 27px; top: -24px; height: 20px; border-left: 1.5px solid var(--muted); opacity: 0.55; }
+.node:not(:first-of-type)::after { content: ""; position: absolute; left: 23.5px; top: -11px; width: 7px; height: 7px; border: solid var(--muted); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); opacity: 0.55; }
+.node:hover { border-color: var(--by); }
+.node.on { background: var(--soft); border-color: var(--by); }
+.node .num { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; font-size: 14px; font-weight: 700; color: var(--by); border: 1.5px solid var(--by); font-variant-numeric: tabular-nums; }
+.node.on .num { background: var(--by); color: var(--bg); }
+.node .text { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.35; }
+.node .text b { font-size: 16px; font-weight: 650; letter-spacing: -0.01em; }
+.node .text span { font-size: 13.5px; color: var(--muted); }
+.node .by { flex: none; font-size: 11.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+
+.detail { grid-column: 2; margin: 10px 0 0; padding: 4px 0 6px 20px; border-left: 3px solid var(--by, var(--rule)); font-size: 15px; color: var(--muted); }
+.flow.js .detail:not(.on) { display: none; }
+.detail .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--by); }
+.detail h2 { margin: 6px 0 12px; font-size: 24px; font-weight: 700; color: var(--ink); }
+.detail p { margin: 0 0 12px; }
+.detail ul { margin: 0 0 14px; padding-left: 20px; }
+.detail li { margin-bottom: 7px; }
+.detail b { color: var(--ink); font-weight: 600; }
+.detail code { font: 13px var(--mono); padding: 1px 5px; background: var(--soft); border-radius: 3px; }
+.detail .limit { padding: 11px 14px; background: var(--soft); border-radius: 4px; font-size: 14.5px; }
+.detail .to { white-space: nowrap; font-size: 13px; color: var(--by-human); font-weight: 600; }
+.detail details { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--rule); }
+.detail summary { cursor: pointer; font-weight: 600; color: var(--ink); }
+.detail details > p { margin-top: 12px; }
+.detail .query { margin: 8px 0 0; padding: 0 0 0 14px; border-top: 0; }
+.detail .query summary { font-weight: 500; font-size: 14.5px; }
+.detail .query code { display: block; margin-top: 8px; padding: 10px 12px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 12px; line-height: 1.55; }
+/* Each detail takes its own step's colour from its eyebrow class. */
+#step-score { --by: var(--by-ai); } #step-review, #step-learn { --by: var(--by-human); }
+#step-search, #step-merge, #step-list, #step-publish { --by: var(--by-code); }
+
+/* Wide screens: the chart on the left, the open step's details beside it. */
+@media (min-width: 901px) {
+  .flow.js { grid-template-columns: 30px minmax(0, 390px) minmax(0, 1fr); grid-template-rows: repeat(7, auto) 1fr; column-gap: 0; }
+  .flow.js .detail { grid-column: 3; grid-row: 1 / span 8; align-self: stretch; margin: 0 0 0 44px; padding: 26px 30px 22px; border: 1px solid var(--rule); border-top: 3px solid var(--by); border-radius: 6px; }
+  /* A notch joining the open box to its details. */
+  .flow.js .node.on .by::after { content: ""; position: absolute; right: -45px; top: 50%; width: 44px; border-top: 1.5px solid var(--by); }
+}
+@media (max-width: 480px) { .node .by { display: none; } .flow { grid-template-columns: 24px minmax(0, 1fr); } }

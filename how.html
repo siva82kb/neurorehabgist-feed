@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How it works · Neurorehab Gist</title>
+  <meta name="description" content="How Neurorehab Gist is made, step by step: what the code does, what Claude AI does, and what Sivakumar Balasubramanian decides.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body class="how">
+  <header class="wrap">
+    <nav class="site-nav" aria-label="Sivakumar Balasubramanian">
+      <a class="brand" href="https://siva82kb.github.io">S. Balasubramanian</a>
+      <div class="nav-links">
+        <a href="https://siva82kb.github.io/research">Research</a>
+        <a href="https://siva82kb.github.io/publications">Publications</a>
+        <a href="https://siva82kb.github.io/teaching">Teaching</a>
+        <a href="https://siva82kb.github.io/writing">Writing</a>
+        <a href="https://siva82kb.github.io/about">About</a>
+        <a href="./" aria-current="page">Neurorehab Gist</a>
+      </div>
+    </nav>
+  </header>
+  <header class="masthead">
+    <div class="wrap">
+      <p class="back"><a href="./">← Neurorehab Gist</a></p>
+      <h1>How the <span>Gist</span> is made</h1>
+      <p class="lede">Every day, code finds the new papers, Claude AI ranks and tags them, and
+        Sivakumar Balasubramanian (SB) reads the day's list and says yes or no. Only the yeses are published.
+        Select a step to see exactly what happens in it.</p>
+      <p class="funnel" aria-label="Numbers since 2 Nov 2026">
+        <span><b>521</b> papers found</span>
+        <span><b>483</b> read by SB</span>
+        <span><b>113</b> picked</span>
+        <span class="since">since 2 Nov 2026</span>
+      </p>
+    </div>
+  </header>
+
+  
+  
+  
+
+  <main class="wrap">
+    <p class="key" aria-label="Who does each step">
+      <span class="by-code"><i></i>Code: fixed rules, no AI</span>
+      <span class="by-ai"><i></i>Claude AI</span>
+      <span class="by-human"><i></i>SB: the human choice</span>
+    </p>
+    <div class="flow" id="flow">
+      <svg class="loop" id="loop" aria-hidden="true"><path id="loop-path"/><path id="loop-heads"/></svg>
+
+      
+  <button type="button" class="node by-code" id="node-search" data-step="search" aria-controls="step-search" aria-expanded="false">
+    <span class="num">1</span>
+    <span class="text"><b>Search</b><span>New papers from 5 sources, every day</span></span>
+    <span class="by">Code</span>
+  </button>
+  
+      <section class="detail" id="step-search">
+        <p class="eyebrow by-code">Step 1 · Code</p>
+        <h2>Search the sources</h2>
+        <p>Papers come only from databases, through fixed searches. The AI never looks for papers, so it
+          cannot invent one, and the same search always gives the same result.</p>
+        <ul>
+          <li><b>PubMed:</b> 13 searches, listed below.</li>
+          <li><b>bioRxiv and medRxiv:</b> every new preprint is fetched, then filtered with the same keywords.</li>
+          <li><b>arXiv:</b> new papers in 6 categories (cs.RO, cs.HC, q-bio.NC, eess.SP, eess.SY, physics.med-ph), filtered the same way.</li>
+          <li><b>Engineering journals PubMed indexes poorly</b> (IEEE Access, IEEE Robot Autom Lett, IEEE Trans Med Robot Bionics, IEEE Sensors J, IEEE Trans Robot, Wearable Technologies): new articles
+            from Crossref, their abstracts from OpenAlex.</li>
+        </ul>
+        <p>Every search requires a movement term (gait, upper limb, balance…) together with a neurological
+          or rehabilitation context (stroke, spinal cord injury, cerebral palsy, Parkinson's…).</p>
+        <p class="limit"><b>Limit.</b> A paper no search catches never reaches the next step. If you
+          notice one, <a href="./#feedback">tell me</a>.</p>
+        <details>
+          <summary>The 13 PubMed searches</summary>
+          
+          <details class="query"><summary>Neurorehabilitation (motor)</summary><code>((rehabilitat*[tiab] OR neurorehabilitat*[tiab] OR &#34;motor recovery&#34;[tiab] OR &#34;motor training&#34;[tiab] OR physiotherap*[tiab] OR &#34;physical therap*&#34;[tiab] OR &#34;occupational therap*&#34;[tiab] OR &#34;Rehabilitation&#34;[mh]) AND (stroke[tiab] OR &#34;spinal cord injur*&#34;[tiab] OR &#34;brain injur*&#34;[tiab] OR &#34;cerebral palsy&#34;[tiab] OR &#34;multiple sclerosis&#34;[tiab] OR parkinson*[tiab] OR hemipare*[tiab] OR hemipleg*[tiab] OR tetrapleg*[tiab] OR parapleg*[tiab] OR &#34;neurological disorder*&#34;[tiab] OR &#34;neurologic* patient*&#34;[tiab]) AND (motor[tiab] OR movement*[tiab] OR &#34;upper limb*&#34;[tiab] OR &#34;upper extremit*&#34;[tiab] OR &#34;lower limb*&#34;[tiab] OR &#34;lower extremit*&#34;[tiab] OR &#34;arm function&#34;[tiab] OR &#34;arm use&#34;[tiab] OR &#34;arm movement*&#34;[tiab] OR &#34;hand function&#34;[tiab] OR dexterity[tiab] OR grasp*[tiab] OR grip[tiab] OR reaching[tiab] OR finger*[tiab] OR wrist[tiab] OR elbow[tiab] OR shoulder[tiab] OR ankle[tiab] OR knee[tiab] OR gait[tiab] OR walk*[tiab] OR balance[tiab] OR postur*[tiab] OR spastic*[tiab] OR paresis[tiab] OR hemipare*[tiab] OR &#34;Motor Activity&#34;[mh] OR &#34;Gait&#34;[mh] OR &#34;Postural Balance&#34;[mh] OR &#34;Upper Extremity&#34;[mh] OR &#34;Lower Extremity&#34;[mh])) NOT (policy[ti] OR policies[ti])</code></details>
+          
+          <details class="query"><summary>Rehabilitation robotics</summary><code>((robot*[tiab] OR exoskelet*[tiab] OR &#34;Exoskeleton Device&#34;[mh]) AND (motor[tiab] OR movement*[tiab] OR &#34;upper limb*&#34;[tiab] OR &#34;upper extremit*&#34;[tiab] OR &#34;lower limb*&#34;[tiab] OR &#34;lower extremit*&#34;[tiab] OR &#34;arm function&#34;[tiab] OR &#34;arm use&#34;[tiab] OR &#34;arm movement*&#34;[tiab] OR &#34;hand function&#34;[tiab] OR dexterity[tiab] OR grasp*[tiab] OR grip[tiab] OR reaching[tiab] OR finger*[tiab] OR wrist[tiab] OR elbow[tiab] OR shoulder[tiab] OR ankle[tiab] OR knee[tiab] OR gait[tiab] OR walk*[tiab] OR balance[tiab] OR postur*[tiab] OR spastic*[tiab] OR paresis[tiab] OR hemipare*[tiab] OR &#34;Motor Activity&#34;[mh] OR &#34;Gait&#34;[mh] OR &#34;Postural Balance&#34;[mh] OR &#34;Upper Extremity&#34;[mh] OR &#34;Lower Extremity&#34;[mh]) AND (((stroke[tiab] OR &#34;spinal cord injur*&#34;[tiab] OR &#34;brain injur*&#34;[tiab] OR &#34;cerebral palsy&#34;[tiab] OR &#34;multiple sclerosis&#34;[tiab] OR parkinson*[tiab] OR hemipare*[tiab] OR hemipleg*[tiab] OR tetrapleg*[tiab] OR parapleg*[tiab] OR &#34;neurological disorder*&#34;[tiab] OR &#34;neurologic* patient*&#34;[tiab]) OR neurorehabilitat*[tiab] OR &#34;Neurological Rehabilitation&#34;[mh] OR &#34;motor rehabilitation&#34;[tiab] OR &#34;motor recovery&#34;[tiab]) OR rehabilitat*[tiab]) NOT (surg*[ti] OR laparoscop*[tiab] OR prostatectom*[tiab] OR arthroplast*[tiab] OR thrombectom*[tiab])) NOT (policy[ti] OR policies[ti])</code></details>
+          
+          <details class="query"><summary>Sensor-based systems</summary><code>((wearable*[tiab] OR &#34;inertial measurement unit*&#34;[tiab] OR IMU[tiab] OR IMUs[tiab] OR acceleromet*[tiab] OR &#34;inertial sensor*&#34;[tiab] OR &#34;Wearable Electronic Devices&#34;[mh]) AND (motor[tiab] OR movement*[tiab] OR &#34;upper limb*&#34;[tiab] OR &#34;upper extremit*&#34;[tiab] OR &#34;lower limb*&#34;[tiab] OR &#34;lower extremit*&#34;[tiab] OR &#34;arm function&#34;[tiab] OR &#34;arm use&#34;[tiab] OR &#34;arm movement*&#34;[tiab] OR &#34;hand function&#34;[tiab] OR dexterity[tiab] OR grasp*[tiab] OR grip[tiab] OR reaching[tiab] OR finger*[tiab] OR wrist[tiab] OR elbow[tiab] OR shoulder[tiab] OR ankle[tiab] OR knee[tiab] OR gait[tiab] OR walk*[tiab] OR balance[tiab] OR postur*[tiab] OR spastic*[tiab] OR paresis[tiab] OR hemipare*[tiab] OR &#34;Motor Activity&#34;[mh] OR &#34;Gait&#34;[mh] OR &#34;Postural Balance&#34;[mh] OR &#34;Upper Extremity&#34;[mh] OR &#34;Lower Extremity&#34;[mh]) AND ((stroke[tiab] OR &#34;spinal cord injur*&#34;[tiab] OR &#34;brain injur*&#34;[tiab] OR &#34;cerebral palsy&#34;[tiab] OR &#34;multiple sclerosis&#34;[tiab] OR parkinson*[tiab] OR hemipare*[tiab] OR hemipleg*[tiab] OR tetrapleg*[tiab] OR parapleg*[tiab] OR &#34;neurological disorder*&#34;[tiab] OR &#34;neurologic* patient*&#34;[tiab]) OR neurorehabilitat*[tiab] OR &#34;Neurological Rehabilitation&#34;[mh] OR &#34;motor rehabilitation&#34;[tiab] OR &#34;motor recovery&#34;[tiab])) NOT (policy[ti] OR policies[ti])</code></details>
+          
+          <details class="query"><summary>Functional electrical stimulation</summary><code>((&#34;functional electrical stimulation&#34;[tiab] OR &#34;neuromuscular electrical stimulation&#34;[tiab] OR NMES[tiab] OR FES[tiab]) AND (motor[tiab] OR movement*[tiab] OR &#34;upper limb*&#34;[tiab] OR &#34;upper extremit*&#34;[tiab] OR &#34;lower limb*&#34;[tiab] OR &#34;lower extremit*&#34;[tiab] OR &#34;arm function&#34;[tiab] OR &#34;arm use&#34;[tiab] OR &#34;arm movement*&#34;[tiab] OR &#34;hand function&#34;[tiab] OR dexterity[tiab] OR grasp*[tiab] OR grip[tiab] OR reaching[tiab] OR finger*[tiab] OR wrist[tiab] OR elbow[tiab] OR shoulder[tiab] OR ankle[tiab] OR knee[tiab] OR gait[tiab] OR walk*[tiab] OR balance[tiab] OR postur*[tiab] OR spastic*[tiab] OR paresis[tiab] OR hemipare*[tiab] OR &#34;Motor Activity&#34;[mh] OR &#34;Gait&#34;[mh] OR &#34;Postural Balance&#34;[mh] OR &#34;Upper Extremity&#34;[mh] OR &#34;Lower Extremity&#34;[mh]) AND ((stroke[tiab] OR &#34;spinal cord injur*&#34;[tiab] OR &#34;brain injur*&#34;[tiab] OR &#34;cerebral palsy&#34;[tiab] OR &#34;multiple sclerosis&#34;[tiab] OR parkinson*[tiab] OR hemipare*[tiab] OR hemipleg*[tiab] OR tetrapleg*[tiab] OR parapleg*[tiab] OR &#34;neurological disorder*&#34;[tiab] OR &#34;neurologic* patient*&#34;[tiab]) OR neurorehabilitat*[tiab] OR &#34;Neurological Rehabilitation&#34;[mh] OR &#34;motor rehabilitation&#34;[tiab] OR &#34;motor recovery&#34;[tiab])) NOT (policy[ti] OR policies[ti])</code></details>
+          
+          <details class="query"><summary>Quantitative movement analysis</summary><code>((&#34;movement analysis&#34;[tiab] OR &#34;motion analysis&#34;[tiab] OR &#34;gait analysis&#34;[tiab] OR &#34;motion capture&#34;[tiab] OR kinematic*[tiab] OR &#34;movement quality&#34;[tiab] OR smoothness[tiab] OR &#34;Biomechanical Phenomena&#34;[mh]) AND ((stroke[tiab] OR &#34;spinal cord injur*&#34;[tiab] OR &#34;brain injur*&#34;[tiab] OR &#34;cerebral palsy&#34;[tiab] OR &#34;multiple sclerosis&#34;[tiab] OR parkinson*[tiab] OR hemipare*[tiab] OR hemipleg*[tiab] OR tetrapleg*[tiab] OR parapleg*[tiab] OR &#34;neurological disorder*&#34;[tiab] OR &#34;neurologic* patient*&#34;[tiab]) OR neurorehabilitat*[tiab] OR &#34;Neurological Rehabilitation&#34;[mh] OR &#34;motor rehabilitation&#34;[tiab] OR &#34;motor recovery&#34;[tiab])) NOT (policy[ti] OR policies[ti])</code></details>
+          
+          <details class="query"><summary>Neurorehabilitation science</summary><code>((&#34;motor learning&#34;[tiab] OR neuroplasticity[tiab] OR &#34;neural plasticity&#34;[tiab] OR &#34;cortical reorganization&#34;[tiab] OR corticospinal[tiab] OR &#34;spontaneous recovery&#34;[tiab] OR &#34;motor control&#34;[tiab] OR &#34;recovery mechanism*&#34;[tiab]) AND (stroke[tiab] OR &#34;spinal cord injur*&#34;[tiab] OR &#34;brain injur*&#34;[tiab] OR &#34;cerebral palsy&#34;[tiab] OR &#34;multiple sclerosis&#34;[tiab] OR parkinson*[tiab] OR hemipare*[tiab] OR hemipleg*[tiab] OR tetrapleg*[tiab] OR parapleg*[tiab] OR &#34;neurological disorder*&#34;[tiab] OR &#34;neurologic* patient*&#34;[tiab]) AND (motor[tiab] OR movement*[tiab] OR &#34;upper limb*&#34;[tiab] OR &#34;upper extremit*&#34;[tiab] OR &#34;lower limb*&#34;[tiab] OR &#34;lower extremit*&#34;[tiab] OR &#34;arm function&#34;[tiab] OR &#34;arm use&#34;[tiab] OR &#34;arm movement*&#34;[tiab] OR &#34;hand function&#34;[tiab] OR dexterity[tiab] OR grasp*[tiab] OR grip[tiab] OR reaching[tiab] OR finger*[tiab] OR wrist[tiab] OR elbow[tiab] OR shoulder[tiab] OR ankle[tiab] OR knee[tiab] OR gait[tiab] OR walk*[tiab] OR balance[tiab] OR postur*[tiab] OR spastic*[tiab] OR paresis[tiab] OR hemipare*[tiab] OR &#34;Motor Activity&#34;[mh] OR &#34;Gait&#34;[mh] OR &#34;Postural Balance&#34;[mh] OR &#34;Upper Extremity&#34;[mh] OR &#34;Lower Extremity&#34;[mh]) AND ((rehabilitat*[tiab] OR neurorehabilitat*[tiab] OR &#34;motor recovery&#34;[tiab] OR &#34;motor training&#34;[tiab] OR physiotherap*[tiab] OR &#34;physical therap*&#34;[tiab] OR &#34;occupational therap*&#34;[tiab] OR &#34;Rehabilitation&#34;[mh]) OR recover*[tiab])) NOT (policy[ti] OR policies[ti])</code></details>
+          
+          <details class="query"><summary>Neurorehabilitation engineering and technology</summary><code>((&#34;rehabilitation engineering&#34;[tiab] OR &#34;rehabilitation technolog*&#34;[tiab] OR &#34;assistive technolog*&#34;[tiab] OR &#34;assistive device*&#34;[tiab] OR &#34;brain-computer interface*&#34;[tiab] OR &#34;brain-machine interface*&#34;[tiab] OR &#34;virtual reality&#34;[tiab] OR &#34;serious game*&#34;[tiab] OR exergam*[tiab] OR telerehabilitat*[tiab]) AND (motor[tiab] OR movement*[tiab] OR &#34;upper limb*&#34;[tiab] OR &#34;upper extremit*&#34;[tiab] OR &#34;lower limb*&#34;[tiab] OR &#34;lower extremit*&#34;[tiab] OR &#34;arm function&#34;[tiab] OR &#34;arm use&#34;[tiab] OR &#34;arm movement*&#34;[tiab] OR &#34;hand function&#34;[tiab] OR dexterity[tiab] OR grasp*[tiab] OR grip[tiab] OR reaching[tiab] OR finger*[tiab] OR wrist[tiab] OR elbow[tiab] OR shoulder[tiab] OR ankle[tiab] OR knee[tiab] OR gait[tiab] OR walk*[tiab] OR balance[tiab] OR postur*[tiab] OR spastic*[tiab] OR paresis[tiab] OR hemipare*[tiab] OR &#34;Motor Activity&#34;[mh] OR &#34;Gait&#34;[mh] OR &#34;Postural Balance&#34;[mh] OR &#34;Upper Extremity&#34;[mh] OR &#34;Lower Extremity&#34;[mh]) AND ((stroke[tiab] OR &#34;spinal cord injur*&#34;[tiab] OR &#34;brain injur*&#34;[tiab] OR &#34;cerebral palsy&#34;[tiab] OR &#34;multiple sclerosis&#34;[tiab] OR parkinson*[tiab] OR hemipare*[tiab] OR hemipleg*[tiab] OR tetrapleg*[tiab] OR parapleg*[tiab] OR &#34;neurological disorder*&#34;[tiab] OR &#34;neurologic* patient*&#34;[tiab]) OR neurorehabilitat*[tiab] OR &#34;Neurological Rehabilitation&#34;[mh] OR &#34;motor rehabilitation&#34;[tiab] OR &#34;motor recovery&#34;[tiab])) NOT (policy[ti] OR policies[ti])</code></details>
+          
+          <details class="query"><summary>Core journals</summary><code>((&#34;J Neuroeng Rehabil&#34;[ta] OR &#34;Neurorehabil Neural Repair&#34;[ta] OR &#34;IEEE Trans Neural Syst Rehabil Eng&#34;[ta] OR &#34;J Neurol Phys Ther&#34;[ta] OR &#34;J Rehabil Assist Technol Eng&#34;[ta]) AND (motor[tiab] OR movement*[tiab] OR &#34;upper limb*&#34;[tiab] OR &#34;upper extremit*&#34;[tiab] OR &#34;lower limb*&#34;[tiab] OR &#34;lower extremit*&#34;[tiab] OR &#34;arm function&#34;[tiab] OR &#34;arm use&#34;[tiab] OR &#34;arm movement*&#34;[tiab] OR &#34;hand function&#34;[tiab] OR dexterity[tiab] OR grasp*[tiab] OR grip[tiab] OR reaching[tiab] OR finger*[tiab] OR wrist[tiab] OR elbow[tiab] OR shoulder[tiab] OR ankle[tiab] OR knee[tiab] OR gait[tiab] OR walk*[tiab] OR balance[tiab] OR postur*[tiab] OR spastic*[tiab] OR paresis[tiab] OR hemipare*[tiab] OR &#34;Motor Activity&#34;[mh] OR &#34;Gait&#34;[mh] OR &#34;Postural Balance&#34;[mh] OR &#34;Upper Extremity&#34;[mh] OR &#34;Lower Extremity&#34;[mh])) NOT (policy[ti] OR policies[ti])</code></details>
+          
+          <details class="query"><summary>Rehabilitation journals</summary><code>((&#34;Arch Phys Med Rehabil&#34;[ta] OR &#34;Disabil Rehabil&#34;[ta] OR &#34;Top Stroke Rehabil&#34;[ta] OR &#34;Front Rehabil Sci&#34;[ta]) AND (motor[tiab] OR movement*[tiab] OR &#34;upper limb*&#34;[tiab] OR &#34;upper extremit*&#34;[tiab] OR &#34;lower limb*&#34;[tiab] OR &#34;lower extremit*&#34;[tiab] OR &#34;arm function&#34;[tiab] OR &#34;arm use&#34;[tiab] OR &#34;arm movement*&#34;[tiab] OR &#34;hand function&#34;[tiab] OR dexterity[tiab] OR grasp*[tiab] OR grip[tiab] OR reaching[tiab] OR finger*[tiab] OR wrist[tiab] OR elbow[tiab] OR shoulder[tiab] OR ankle[tiab] OR knee[tiab] OR gait[tiab] OR walk*[tiab] OR balance[tiab] OR postur*[tiab] OR spastic*[tiab] OR paresis[tiab] OR hemipare*[tiab] OR &#34;Motor Activity&#34;[mh] OR &#34;Gait&#34;[mh] OR &#34;Postural Balance&#34;[mh] OR &#34;Upper Extremity&#34;[mh] OR &#34;Lower Extremity&#34;[mh]) AND ((stroke[tiab] OR &#34;spinal cord injur*&#34;[tiab] OR &#34;brain injur*&#34;[tiab] OR &#34;cerebral palsy&#34;[tiab] OR &#34;multiple sclerosis&#34;[tiab] OR parkinson*[tiab] OR hemipare*[tiab] OR hemipleg*[tiab] OR tetrapleg*[tiab] OR parapleg*[tiab] OR &#34;neurological disorder*&#34;[tiab] OR &#34;neurologic* patient*&#34;[tiab]) OR neurorehabilitat*[tiab] OR &#34;Neurological Rehabilitation&#34;[mh] OR &#34;motor rehabilitation&#34;[tiab] OR &#34;motor recovery&#34;[tiab])) NOT (policy[ti] OR policies[ti])</code></details>
+          
+          <details class="query"><summary>Engineering journals</summary><code>((&#34;IEEE Trans Biomed Eng&#34;[ta] OR &#34;IEEE Access&#34;[ta] OR &#34;Front Neurorobot&#34;[ta] OR &#34;Front Bioeng Biotechnol&#34;[ta]) AND (motor[tiab] OR movement*[tiab] OR &#34;upper limb*&#34;[tiab] OR &#34;upper extremit*&#34;[tiab] OR &#34;lower limb*&#34;[tiab] OR &#34;lower extremit*&#34;[tiab] OR &#34;arm function&#34;[tiab] OR &#34;arm use&#34;[tiab] OR &#34;arm movement*&#34;[tiab] OR &#34;hand function&#34;[tiab] OR dexterity[tiab] OR grasp*[tiab] OR grip[tiab] OR reaching[tiab] OR finger*[tiab] OR wrist[tiab] OR elbow[tiab] OR shoulder[tiab] OR ankle[tiab] OR knee[tiab] OR gait[tiab] OR walk*[tiab] OR balance[tiab] OR postur*[tiab] OR spastic*[tiab] OR paresis[tiab] OR hemipare*[tiab] OR &#34;Motor Activity&#34;[mh] OR &#34;Gait&#34;[mh] OR &#34;Postural Balance&#34;[mh] OR &#34;Upper Extremity&#34;[mh] OR &#34;Lower Extremity&#34;[mh]) AND (((stroke[tiab] OR &#34;spinal cord injur*&#34;[tiab] OR &#34;brain injur*&#34;[tiab] OR &#34;cerebral palsy&#34;[tiab] OR &#34;multiple sclerosis&#34;[tiab] OR parkinson*[tiab] OR hemipare*[tiab] OR hemipleg*[tiab] OR tetrapleg*[tiab] OR parapleg*[tiab] OR &#34;neurological disorder*&#34;[tiab] OR &#34;neurologic* patient*&#34;[tiab]) OR neurorehabilitat*[tiab] OR &#34;Neurological Rehabilitation&#34;[mh] OR &#34;motor rehabilitation&#34;[tiab] OR &#34;motor recovery&#34;[tiab]) OR rehabilitat*[tiab])) NOT (policy[ti] OR policies[ti])</code></details>
+          
+          <details class="query"><summary>Neurology journals</summary><code>((&#34;Stroke&#34;[ta] OR &#34;Front Neurol&#34;[ta] OR &#34;Front Hum Neurosci&#34;[ta]) AND (motor[tiab] OR movement*[tiab] OR &#34;upper limb*&#34;[tiab] OR &#34;upper extremit*&#34;[tiab] OR &#34;lower limb*&#34;[tiab] OR &#34;lower extremit*&#34;[tiab] OR &#34;arm function&#34;[tiab] OR &#34;arm use&#34;[tiab] OR &#34;arm movement*&#34;[tiab] OR &#34;hand function&#34;[tiab] OR dexterity[tiab] OR grasp*[tiab] OR grip[tiab] OR reaching[tiab] OR finger*[tiab] OR wrist[tiab] OR elbow[tiab] OR shoulder[tiab] OR ankle[tiab] OR knee[tiab] OR gait[tiab] OR walk*[tiab] OR balance[tiab] OR postur*[tiab] OR spastic*[tiab] OR paresis[tiab] OR hemipare*[tiab] OR &#34;Motor Activity&#34;[mh] OR &#34;Gait&#34;[mh] OR &#34;Postural Balance&#34;[mh] OR &#34;Upper Extremity&#34;[mh] OR &#34;Lower Extremity&#34;[mh]) AND ((rehabilitat*[tiab] OR neurorehabilitat*[tiab] OR &#34;motor recovery&#34;[tiab] OR &#34;motor training&#34;[tiab] OR physiotherap*[tiab] OR &#34;physical therap*&#34;[tiab] OR &#34;occupational therap*&#34;[tiab] OR &#34;Rehabilitation&#34;[mh]) OR recover*[tiab])) NOT (policy[ti] OR policies[ti])</code></details>
+          
+          <details class="query"><summary>Precision neurorehabilitation</summary><code>((&#34;precision rehabilitation&#34;[tiab] OR &#34;precision neurorehabilitation&#34;[tiab] OR &#34;precision medicine&#34;[tiab] OR personali*[tiab] OR tailored[tiab] OR stratif*[tiab] OR biomarker*[tiab] OR &#34;prediction model*&#34;[tiab] OR &#34;predictive model*&#34;[tiab] OR &#34;predicting recovery&#34;[tiab] OR &#34;recovery prediction&#34;[tiab] OR responder*[tiab] OR &#34;Precision Medicine&#34;[mh]) AND (stroke[tiab] OR &#34;spinal cord injur*&#34;[tiab] OR &#34;brain injur*&#34;[tiab] OR &#34;cerebral palsy&#34;[tiab] OR &#34;multiple sclerosis&#34;[tiab] OR parkinson*[tiab] OR hemipare*[tiab] OR hemipleg*[tiab] OR tetrapleg*[tiab] OR parapleg*[tiab] OR &#34;neurological disorder*&#34;[tiab] OR &#34;neurologic* patient*&#34;[tiab]) AND (motor[tiab] OR movement*[tiab] OR &#34;upper limb*&#34;[tiab] OR &#34;upper extremit*&#34;[tiab] OR &#34;lower limb*&#34;[tiab] OR &#34;lower extremit*&#34;[tiab] OR &#34;arm function&#34;[tiab] OR &#34;arm use&#34;[tiab] OR &#34;arm movement*&#34;[tiab] OR &#34;hand function&#34;[tiab] OR dexterity[tiab] OR grasp*[tiab] OR grip[tiab] OR reaching[tiab] OR finger*[tiab] OR wrist[tiab] OR elbow[tiab] OR shoulder[tiab] OR ankle[tiab] OR knee[tiab] OR gait[tiab] OR walk*[tiab] OR balance[tiab] OR postur*[tiab] OR spastic*[tiab] OR paresis[tiab] OR hemipare*[tiab] OR &#34;Motor Activity&#34;[mh] OR &#34;Gait&#34;[mh] OR &#34;Postural Balance&#34;[mh] OR &#34;Upper Extremity&#34;[mh] OR &#34;Lower Extremity&#34;[mh]) AND (rehabilitat*[tiab] OR neurorehabilitat*[tiab] OR &#34;motor recovery&#34;[tiab] OR &#34;motor training&#34;[tiab] OR physiotherap*[tiab] OR &#34;physical therap*&#34;[tiab] OR &#34;occupational therap*&#34;[tiab] OR &#34;Rehabilitation&#34;[mh])) NOT (policy[ti] OR policies[ti])</code></details>
+          
+          <details class="query"><summary>Causal inference in neurorehabilitation</summary><code>((&#34;causal inference&#34;[tiab] OR &#34;causal effect*&#34;[tiab] OR &#34;causal model*&#34;[tiab] OR &#34;target trial&#34;[tiab] OR &#34;propensity score*&#34;[tiab] OR &#34;instrumental variable*&#34;[tiab] OR &#34;mendelian randomi*&#34;[tiab] OR &#34;mediation analys*&#34;[tiab] OR &#34;directed acyclic graph*&#34;[tiab] OR counterfactual*[tiab] OR &#34;inverse probability&#34;[tiab] OR &#34;marginal structural&#34;[tiab] OR &#34;difference-in-differences&#34;[tiab] OR &#34;regression discontinuity&#34;[tiab]) AND ((stroke[tiab] OR &#34;spinal cord injur*&#34;[tiab] OR &#34;brain injur*&#34;[tiab] OR &#34;cerebral palsy&#34;[tiab] OR &#34;multiple sclerosis&#34;[tiab] OR parkinson*[tiab] OR hemipare*[tiab] OR hemipleg*[tiab] OR tetrapleg*[tiab] OR parapleg*[tiab] OR &#34;neurological disorder*&#34;[tiab] OR &#34;neurologic* patient*&#34;[tiab]) OR neurorehabilitat*[tiab] OR &#34;Neurological Rehabilitation&#34;[mh] OR &#34;motor rehabilitation&#34;[tiab] OR &#34;motor recovery&#34;[tiab]) AND (motor[tiab] OR movement*[tiab] OR &#34;upper limb*&#34;[tiab] OR &#34;upper extremit*&#34;[tiab] OR &#34;lower limb*&#34;[tiab] OR &#34;lower extremit*&#34;[tiab] OR &#34;arm function&#34;[tiab] OR &#34;arm use&#34;[tiab] OR &#34;arm movement*&#34;[tiab] OR &#34;hand function&#34;[tiab] OR dexterity[tiab] OR grasp*[tiab] OR grip[tiab] OR reaching[tiab] OR finger*[tiab] OR wrist[tiab] OR elbow[tiab] OR shoulder[tiab] OR ankle[tiab] OR knee[tiab] OR gait[tiab] OR walk*[tiab] OR balance[tiab] OR postur*[tiab] OR spastic*[tiab] OR paresis[tiab] OR hemipare*[tiab] OR &#34;Motor Activity&#34;[mh] OR &#34;Gait&#34;[mh] OR &#34;Postural Balance&#34;[mh] OR &#34;Upper Extremity&#34;[mh] OR &#34;Lower Extremity&#34;[mh]) AND (rehabilitat*[tiab] OR neurorehabilitat*[tiab] OR &#34;motor recovery&#34;[tiab] OR &#34;motor training&#34;[tiab] OR physiotherap*[tiab] OR &#34;physical therap*&#34;[tiab] OR &#34;occupational therap*&#34;[tiab] OR &#34;Rehabilitation&#34;[mh])) NOT (policy[ti] OR policies[ti])</code></details>
+          
+        </details>
+      </section>
+
+      
+  <button type="button" class="node by-code" id="node-merge" data-step="merge" aria-controls="step-merge" aria-expanded="false">
+    <span class="num">2</span>
+    <span class="text"><b>Merge</b><span>Duplicates removed, preprints linked</span></span>
+    <span class="by">Code</span>
+  </button>
+  
+      <section class="detail" id="step-merge">
+        <p class="eyebrow by-code">Step 2 · Code</p>
+        <h2>Merge and store</h2>
+        <p>The same paper often turns up in several searches, or in more than one source.</p>
+        <ul>
+          <li><b>One record per paper,</b> matched by DOI or PubMed ID. The record keeps every topic that found it.</li>
+          <li><b>Preprints are linked</b> to the journal version when the preprint server reports it.</li>
+          <li><b>Policy papers are dropped</b> by title (the words "policy" or "policies").</li>
+          <li><b>Each source has its own search window,</b> starting two days before its last successful
+            search, so slow indexing and missed days lose nothing.</li>
+        </ul>
+        <p class="limit"><b>If a source is down,</b> the others still run. That day's issue names the
+          source that failed, and its papers arrive later, marked as late.</p>
+      </section>
+
+      
+  <button type="button" class="node by-ai" id="node-score" data-step="score" aria-controls="step-score" aria-expanded="false">
+    <span class="num">3</span>
+    <span class="text"><b>Score and tag</b><span>Each paper rated 0 to 10 against written criteria</span></span>
+    <span class="by">Claude AI</span>
+  </button>
+  
+      <section class="detail" id="step-score">
+        <p class="eyebrow by-ai">Step 3 · Claude AI</p>
+        <h2>Score and tag</h2>
+        <p>Claude (<code>claude-sonnet-5-5</code>) reads each new paper's title and abstract, once, against
+          SB's written scope and scoring guide. It returns:</p>
+        <ul>
+          <li><b>A score from 0 to 10:</b> how likely SB is to want the paper. 0–2 means out of scope.</li>
+          <li><b>Tags:</b> study type, sample size, population, body area. These are the tags you see on the page.</li>
+          <li><b>A short private note:</b> what the paper does, and what to be skeptical of.</li>
+          <li><b>Highlights:</b> the phrases in the abstract that matter for a quick decision, copied word for word.</li>
+        </ul>
+        <p class="limit"><b>Limit.</b> Claude sees the abstract only, never the full paper, so it inherits
+          whatever spin the abstract has. Its tags can be wrong.</p>
+        <details>
+          <summary>The scope: what counts as in</summary>
+          <p>A paper must meet all of these:</p>
+          <ul><li><b>Neurological population or context:</b> stroke, spinal cord injury, traumatic/acquired brain injury, cerebral palsy, multiple sclerosis, Parkinson&#39;s disease, or another neurological condition that affects movement; or explicitly neuro/motor rehabilitation.</li><li><b>Movement-related:</b> upper limb, lower limb, hand, individual joints, balance, posture, gait, mobility, spasticity, motor control, motor learning, or motor recovery.</li><li><b>Rehabilitation relevance:</b> assessment, intervention, technology, or mechanism of motor impairment or recovery that bears on rehabilitation.</li></ul>
+          <p>Any one of these excludes it:</p>
+          <ul><li><b>Non-motor rehabilitation domains</b>: speech/language, aphasia, cognition, swallowing/dysphagia, bladder/bowel, mood/depression, sleep</li><li><b>Non-neurological rehabilitation</b>: orthopedic (ACL, arthroplasty, fractures), cardiac, pulmonary, oncology, sports injury</li><li><b>Policy papers</b>: policy briefs, health-policy analyses</li><li><b>Purely clinical papers without movement-rehab content</b>: epidemiology, acute medical management, diagnosis, mortality/readmission prognosis, pharmacology, imaging or biomarkers with no motor-rehab link</li><li><b>Non-rehabilitation uses of the technology</b>: surgical/interventional robots, seizure-detection EEG, VR for non-motor therapy</li><li><b>Non-clinical senses of search terms</b>: &#34;stroke&#34; in swimming or drawing, &#34;balance&#34; as in fluid balance</li></ul>
+        </details>
+      </section>
+
+      
+  <button type="button" class="node by-code" id="node-list" data-step="list" aria-controls="step-list" aria-expanded="false">
+    <span class="num">4</span>
+    <span class="text"><b>Build the day&#39;s list</b><span>Top 25 by score, plus 3 at random</span></span>
+    <span class="by">Code</span>
+  </button>
+  
+      <section class="detail" id="step-list">
+        <p class="eyebrow by-code">Step 4 · Code</p>
+        <h2>Build the day's list</h2>
+        <p>The list is kept short enough to read properly in about fifteen minutes.</p>
+        <ul>
+          <li><b>The top 25</b> new papers by Claude's score.</li>
+          <li><b>Plus 3 picked at random</b> from everything below that line, unmarked. They
+            show how many good papers the scoring is missing.</li>
+          <li><b>Shuffled,</b> so that tiredness does not fall on the same kind of paper every day.</li>
+          <li><b>Scores hidden.</b> SB never sees the score, or which papers were the random ones.</li>
+        </ul>
+        <p class="limit"><b>Limit.</b> This is the one place the AI affects what is published. On a day
+          with more than 25 new papers, those ranked lower are seen only if drawn at random.
+          The feed is SB's yeses among the papers SB was shown.</p>
+      </section>
+
+      
+  <button type="button" class="node by-human" id="node-review" data-step="review" aria-controls="step-review" aria-expanded="false">
+    <span class="num">5</span>
+    <span class="text"><b>Review</b><span>SB reads each abstract: yes or no</span></span>
+    <span class="by">SB</span>
+  </button>
+  
+      <section class="detail" id="step-review">
+        <p class="eyebrow by-human">Step 5 · SB</p>
+        <h2>Review: yes or no</h2>
+        <p>SB reads every paper on the list: the title, the full abstract with Claude's highlights, and
+          Claude's note.</p>
+        <ul>
+          <li><b>Yes or no,</b> for each paper. Nothing is published without a yes.</li>
+          <li><b>Every no has a reason</b> (off-topic, protocol without results, too small…). The reasons
+            are what the scoring guide is rewritten from.</li>
+          <li><b>Private notes stay private.</b> SB's comments and Claude's note are never published.</li>
+        </ul>
+        <p class="limit"><b>Limit.</b> One researcher's taste, decided from abstracts. It is not a
+          systematic or complete record of the field, and a yes is not an endorsement of the paper's findings.</p>
+      </section>
+
+      
+  <button type="button" class="node by-code" id="node-publish" data-step="publish" aria-controls="step-publish" aria-expanded="false">
+    <span class="num">6</span>
+    <span class="text"><b>Publish</b><span>The yeses go to this page and the feeds</span></span>
+    <span class="by">Code</span>
+  </button>
+  
+      <section class="detail" id="step-publish">
+        <p class="eyebrow by-code">Step 6 · Code</p>
+        <h2>Publish the yeses</h2>
+        <p>When the day's list is finished, the yeses are published automatically, as one daily issue.</p>
+        <ul>
+          <li><b>What is shown:</b> title, authors, journal, date, a link to the paper, and Claude's tags.</li>
+          <li><b>What is not:</b> abstracts (many are under publisher copyright), Claude's note, SB's comments, and the scores.</li>
+          <li><b>Where:</b> <a href="./">the page</a>, the daily and weekly feeds, and a per-paper feed for Zotero.</li>
+        </ul>
+        <p class="limit"><b>Late papers</b> are marked as late, with the reason, for example when a
+          source was down on the day.</p>
+      </section>
+
+      
+  <button type="button" class="node by-human" id="node-learn" data-step="learn" aria-controls="step-learn" aria-expanded="false">
+    <span class="num">7</span>
+    <span class="text"><b>Check and improve</b><span>SB&#39;s labels are used to test the AI</span></span>
+    <span class="by">SB</span>
+  </button>
+  
+      <section class="detail" id="step-learn">
+        <p class="eyebrow by-human">Step 7 · SB, with code</p>
+        <h2>Check and improve</h2>
+        <p>Claude's score is stored next to SB's label for every paper, so how well the two agree is
+          measured, not assumed.</p>
+        <ul>
+          <li><b>Missed by the scoring:</b> a yes on a random paper is one the score would have hidden.
+            These go back into the scoring guide <span class="to">(to step 3)</span>.</li>
+          <li><b>Missed by the searches:</b> papers readers or SB find elsewhere show which search to fix
+            <span class="to">(to step 1)</span>. They go into SB's list, never straight into the feed.</li>
+          <li><b>Reasons for each no</b> are gathered every few weeks into the written criteria.</li>
+          <li><b>Every two weeks,</b> SB audits a sample of what was published, rejected and drawn at random.</li>
+        </ul>
+        <p class="limit"><b>No automatic publishing.</b> The AI does not choose what appears here. That
+          would be considered only if it agreed with SB's labels almost always, over several audits.</p>
+      </section>
+    </div>
+
+    <section class="about">
+      <h2>In short</h2>
+      <ul>
+        <li><b>What the AI decides:</b> the order of the day's candidates, and the tags.</li>
+        <li><b>What the AI never decides:</b> which papers exist, and which are published.</li>
+        <li><b>What a yes means:</b> SB thought the paper worth a look, from its abstract. Read the paper before relying on it.</li>
+      </ul>
+      <p>The searches and criteria are still being tuned, so this page changes with them. It is built
+        from the same files the pipeline runs on.</p>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <span>Updated 27 Nov 2026</span>
+    <span><a href="./">Neurorehab Gist</a> · <a href="https://siva82kb.github.io">Sivakumar Balasubramanian</a></span>
+  </footer>
+
+  <script>
+  // Without this script every step's details simply show under its box. With it, one step is open
+  // at a time: beside the chart on wide screens, under its box on narrow ones.
+  (function () {
+    const flow = document.getElementById("flow");
+    const nodes = [...flow.querySelectorAll(".node")];
+    flow.classList.add("js");
+
+    function select(key, scroll) {
+      nodes.forEach((n) => {
+        const on = n.dataset.step === key;
+        n.classList.toggle("on", on);
+        n.setAttribute("aria-expanded", on);
+        document.getElementById("step-" + n.dataset.step).classList.toggle("on", on);
+      });
+      history.replaceState(null, "", "#" + key);
+      draw();
+      if (scroll) document.getElementById("node-" + key).scrollIntoView({block: "nearest"});
+    }
+
+    // The feedback arrows: from the last step back up to Score (3) and Search (1), drawn down the
+    // left of the chart. Measured from the boxes, so it follows any layout.
+    function draw() {
+      const svg = document.getElementById("loop");
+      const mid = (key) => { const n = document.getElementById("node-" + key); return n.offsetTop + n.offsetHeight / 2; };
+      const left = nodes[0].offsetLeft, x = left - 22, r = 10;
+      const [y7, y3, y1] = [mid("learn"), mid("score"), mid("search")];
+      svg.setAttribute("width", left); svg.setAttribute("height", flow.offsetHeight);
+      document.getElementById("loop-path").setAttribute("d",
+        `M${left} ${y7} H${x + r} Q${x} ${y7} ${x} ${y7 - r} V${y1 + r} Q${x} ${y1} ${x + r} ${y1} H${left - 5}` +
+        ` M${x} ${y3} H${left - 5}`);
+      const head = (y) => `M${left - 9} ${y - 5} L${left - 2} ${y} L${left - 9} ${y + 5}`;
+      document.getElementById("loop-heads").setAttribute("d", head(y1) + head(y3));
+    }
+
+    nodes.forEach((n, i) => {
+      n.addEventListener("click", () => select(n.dataset.step));
+      n.addEventListener("keydown", (e) => {
+        const to = e.key === "ArrowDown" ? nodes[i + 1] : e.key === "ArrowUp" ? nodes[i - 1] : null;
+        if (to) { e.preventDefault(); to.focus(); select(to.dataset.step); }
+      });
+    });
+    window.addEventListener("resize", draw);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+    const start = location.hash.slice(1);
+    select(nodes.some((n) => n.dataset.step === start) ? start : "search");
+  })();
+  </script>
+</body>
+</html>
