@@ -46,6 +46,13 @@ function paperHtml(p) {
 
 // Only the sources that could not be reached that day, in small print; nothing if all worked.
 function coverageHtml(issue) {
+  const left = (issue.processing || []).map(x => `the ${esc(x.name)} proceedings (${x.remaining} paper${x.remaining !== 1 ? "s" : ""} to go)`);
+  const processing = left.length
+    ? `<p class="processing">Still being reviewed: ${left.join(", ")}. More picks from there in the coming issues.</p>` : "";
+  return processing + failedHtml(issue);
+}
+
+function failedHtml(issue) {
   const failed = issue.coverage.filter(x => x.state === "failed").map(x => x.label);
   return failed.length
     ? `<p class="missed">✗ Not reached that day: ${esc(failed.join(", "))}. ${failed.length > 1 ? "Their" : "Its"} papers arrive in a later issue.</p>` : "";
