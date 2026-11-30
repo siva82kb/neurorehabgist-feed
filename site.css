@@ -142,7 +142,7 @@ code { font-family: var(--mono); font-size: 0.9em; padding: 2px 5px; border-radi
 .how .back { margin-bottom: 14px; font-size: var(--fs-small); font-weight: 500; }
 .how .back a { color: var(--muted); text-decoration: none; }
 .how .back a:hover { color: var(--accent); }
-.how .lede { max-width: 720px; margin-top: 16px; font-size: var(--fs-h3); color: var(--muted); }
+.how .lede { margin-top: 16px; font-size: var(--fs-h3); color: var(--muted); }
 .funnel { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin-top: 22px; font-size: var(--fs-small); color: var(--muted); }
 .funnel b { font-size: var(--fs-h2); font-weight: 700; letter-spacing: -0.02em; color: var(--ink); margin-right: 4px; font-variant-numeric: tabular-nums; }
 .funnel span + span:not(.since)::before { content: "→"; margin-right: 14px; color: var(--rule); }
