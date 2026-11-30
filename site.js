@@ -23,10 +23,9 @@ function setRange(range) {
 // Compact view: one row per paper, title then a single line of details; no card.
 function rowHtml(p) {
   const authors = p.authors.slice(0, 2).join(", ") + (p.authors.length > 2 ? ", et al." : "");
-  // Who and where in grey; what kind of study and how big stand out, since that is what people scan for.
+  // Who and where in grey; the kind of study stands out, since that is what people scan for.
   const details = [esc(authors), esc(p.journal), esc(p.pub_date),
-                   p.study_type && `<span class="kind">${esc(p.study_type)}</span>`,
-                   p.n && `<span class="size">n = ${esc(p.n)}</span>`].filter(Boolean).join(" · ");
+                   p.study_type && `<span class="kind">${esc(p.study_type)}</span>`].filter(Boolean).join(" · ");
   return `<article class="row">
     <h3><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a></h3>
     <div class="details">${details}${p.preprint ? `<span class="badge">Preprint</span>` : ""}${p.late ? `<span class="badge late">${esc(p.late)}</span>` : ""}</div>
@@ -36,7 +35,7 @@ function rowHtml(p) {
 function paperHtml(p) {
   if (COMPACT) return rowHtml(p);
   const authors = p.authors.slice(0, 3).join(", ") + (p.authors.length > 3 ? ", et al." : "");
-  const tags = [p.study_type && `<span class="tag type">${esc(p.study_type)}</span>`, p.n && `<span class="tag">n = ${esc(p.n)}</span>`,
+  const tags = [p.study_type && `<span class="tag type">${esc(p.study_type)}</span>`, 
                 ...p.tags.map(t => `<span class="tag">${esc(t)}</span>`)].filter(Boolean).join("");
   return `<article class="paper">
     <div class="kicker">${esc(p.journal)}${p.pub_date ? " · " + esc(p.pub_date) : ""}${p.preprint ? `<span class="badge">Preprint</span>` : ""}${p.late ? `<span class="badge late">${esc(p.late)}</span>` : ""}</div>
