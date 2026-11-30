@@ -20,9 +20,16 @@ function setRange(range) {
   $("to").value = range === "today" ? latest : "";
 }
 
+// The first `k` authors, then the last one (usually the senior author): "A, B, … Z".
+// Everyone is listed when there are only one more than that.
+function authorList(p, k) {
+  const a = p.authors;
+  return a.length <= k + 1 ? a.join(", ") : `${a.slice(0, k).join(", ")}, … ${a[a.length - 1]}`;
+}
+
 // Compact view: one row per paper, title then a single line of details; no card.
 function rowHtml(p) {
-  const authors = p.authors.slice(0, 2).join(", ") + (p.authors.length > 2 ? ", et al." : "");
+  const authors = authorList(p, 2);
   // Who and where in grey; the kind of study stands out, since that is what people scan for.
   const details = [esc(authors), p.journal && `<span class="journal">${esc(p.journal)}</span>`,
                    p.pub_date && `<span class="date">${esc(p.pub_date)}</span>`,
@@ -35,7 +42,7 @@ function rowHtml(p) {
 
 function paperHtml(p) {
   if (COMPACT) return rowHtml(p);
-  const authors = p.authors.slice(0, 3).join(", ") + (p.authors.length > 3 ? ", et al." : "");
+  const authors = authorList(p, 3);
   const tags = [p.study_type && `<span class="tag type">${esc(p.study_type)}</span>`,
                 ...p.tags.map(t => `<span class="tag">${esc(t)}</span>`)].filter(Boolean).join("");
   return `<article class="paper">
