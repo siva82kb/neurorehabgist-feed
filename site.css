@@ -49,6 +49,9 @@ p { margin: 0; }
 .credit b { font-weight: 600; color: var(--ink); }
 .disclosure { margin-bottom: 20px; padding: 12px 16px; background: var(--soft); border-left: 3px solid var(--accent); border-radius: 4px; font-size: var(--fs-small); color: var(--muted); }
 .disclosure b { color: var(--ink); }
+.disclosure p + p, .disclosure ul + p { margin-top: 8px; }
+.disclosure ul { margin: 4px 0 0; padding-left: 18px; }
+.disclosure li { margin-bottom: 2px; }
 .subscribe { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 8px; font-size: var(--fs-small); font-weight: 600; }
 /* One per way to follow: an icon and a word. */
 .way { display: inline-flex; align-items: center; gap: 7px; padding: 8px 13px; border: 1px solid var(--rule); border-radius: 4px; color: var(--ink); text-decoration: none; }
