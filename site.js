@@ -99,7 +99,7 @@ fetch("papers.json").then(r => r.json()).then(data => {
   if ([...params.keys()].length) {
     for (const id of ["from", "to", "topic", "q"]) $(id).value = params.get(id) || "";
   } else {
-    setRange(7);
+    setRange("all");   // everything by default, so a search covers every paper unless a range is chosen
   }
   render();
 }).catch(() => { $("summary").textContent = "Could not load the papers. Please try again later."; });
