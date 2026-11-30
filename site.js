@@ -23,7 +23,10 @@ function setRange(range) {
 // Compact view: one row per paper, title then a single line of details; no card.
 function rowHtml(p) {
   const authors = p.authors.slice(0, 2).join(", ") + (p.authors.length > 2 ? ", et al." : "");
-  const details = [authors, p.journal, p.pub_date, p.study_type, p.n && `n = ${p.n}`].filter(Boolean).map(esc).join(" · ");
+  // Who and where in grey; what kind of study and how big stand out, since that is what people scan for.
+  const details = [esc(authors), esc(p.journal), esc(p.pub_date),
+                   p.study_type && `<span class="kind">${esc(p.study_type)}</span>`,
+                   p.n && `<span class="size">n = ${esc(p.n)}</span>`].filter(Boolean).join(" · ");
   return `<article class="row">
     <h3><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a></h3>
     <div class="details">${details}${p.preprint ? `<span class="badge">Preprint</span>` : ""}${p.late ? `<span class="badge late">${esc(p.late)}</span>` : ""}</div>

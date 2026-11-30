@@ -117,6 +117,8 @@ p { margin: 0; }
 .row h3 { font-size: var(--fs-body); font-weight: 400; line-height: 1.4; letter-spacing: 0; overflow-wrap: anywhere; }
 .row .details { margin-top: 1px; font-size: var(--fs-small); color: var(--muted); overflow-wrap: anywhere; }
 .row .badge { font-size: var(--fs-label); }
+.row .kind { color: var(--accent); font-weight: 600; }
+.row .size { color: var(--ink); font-weight: 500; }
 
 /* About and footer */
 .about { margin-top: 56px; padding: 28px 0 12px; border-top: 1px solid var(--rule); font-size: var(--fs-body); color: var(--muted); }
