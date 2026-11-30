@@ -118,6 +118,7 @@ p { margin: 0; }
 .row .details { margin-top: 1px; font-size: var(--fs-small); color: var(--muted); overflow-wrap: anywhere; }
 .row .badge { font-size: var(--fs-label); }
 .row .kind { color: var(--accent); font-weight: 600; }
+.row .journal { color: var(--ink); }
 
 /* About and footer */
 .about { margin-top: 56px; padding: 28px 0 12px; border-top: 1px solid var(--rule); font-size: var(--fs-body); color: var(--muted); }
