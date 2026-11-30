@@ -158,7 +158,8 @@
         <p class="eyebrow by-ai">Step 3 · Claude AI</p>
         <h2>Score and tag</h2>
         <p>Claude (<code>claude-sonnet-5-5</code>) reads each new paper's title and abstract against SB's
-          written scope and scoring guide, one paper at a time. It returns:</p>
+          <a href="#scope" onclick="document.getElementById('scope').open = true">written scope</a> (shown in
+          full below) and scoring guide, one paper at a time. It returns:</p>
         <ul>
           <li><b>A score from 0 to 10:</b> how likely SB is to want the paper. 0–2 means out of scope.</li>
           <li><b>Tags:</b> study type, sample size, population, and movement domain (upper limb, gait, balance…).
@@ -168,8 +169,8 @@
         </ul>
         <p class="limit"><b>Limit.</b> Claude sees the abstract only, never the full paper, so it inherits
           whatever spin the abstract has. Its tags can be wrong.</p>
-        <details>
-          <summary>The scope: what counts as in</summary>
+        <details id="scope" open>
+          <summary>SB's written scope: what counts as in, and what is out</summary>
           <p>A paper must meet all of these:</p>
           <ul><li><b>Neurological population or context:</b> stroke, spinal cord injury, traumatic/acquired brain injury, cerebral palsy, multiple sclerosis, Parkinson&#39;s disease, or another neurological condition that affects movement; or explicitly neuro/motor rehabilitation.</li><li><b>Movement-related:</b> upper limb, lower limb, hand, individual joints, balance, posture, gait, mobility, spasticity, motor control, motor learning, or motor recovery.</li><li><b>Rehabilitation relevance:</b> assessment, intervention, technology, or mechanism of motor impairment or recovery that bears on rehabilitation.</li></ul>
           <p>Any one of these excludes it:</p>
