@@ -138,8 +138,10 @@
           <li><b>One record per paper,</b> matched by DOI or PubMed ID. The record keeps every topic that found it.</li>
           <li><b>Preprints are linked</b> to the journal version when the preprint server reports it.</li>
           <li><b>Policy papers are dropped</b> by title (the words "policy" or "policies").</li>
-          <li><b>Each source has its own search window,</b> starting two days before its last successful
-            search, so slow indexing and missed days lose nothing.</li>
+          <li><b>Each search overlaps the previous one.</b> For every source, it goes back to two days before
+            the last time that source was searched successfully, up to today. Papers a database lists a day or
+            two late are caught, and so is everything from days when no search ran. Papers seen twice are
+            simply merged.</li>
         </ul>
         <p class="limit"><b>If a source is down,</b> the others still run. That day's issue names the
           source that failed, and its papers arrive later, marked as late.</p>
