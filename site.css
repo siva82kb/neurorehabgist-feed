@@ -118,7 +118,9 @@ p { margin: 0; }
 .row .details { margin-top: 1px; font-size: var(--fs-small); color: var(--muted); overflow-wrap: anywhere; }
 .row .badge { font-size: var(--fs-label); }
 .row .kind { color: var(--accent); font-weight: 600; }
-.row .journal { color: var(--ink); }
+/* The details line: authors grey, journal blue, date brown, study type teal. */
+.row .journal { color: var(--c-journal); }
+.row .date { color: var(--c-date); }
 
 /* About and footer */
 .about { margin-top: 56px; padding: 28px 0 12px; border-top: 1px solid var(--rule); font-size: var(--fs-body); color: var(--muted); }
@@ -142,6 +144,8 @@ code { font-family: var(--mono); font-size: 0.9em; padding: 2px 5px; border-radi
 
 /* ---------- How it works (how.html): a flowchart whose boxes open their details ---------- */
 :root { --by-code: #5b6672; --by-ai: #a15c00; --by-human: var(--accent); }
+:root { --c-journal: #35568f; --c-date: #8a5a1c; }
+@media (prefers-color-scheme: dark) { :root { --c-journal: #9db7e6; --c-date: #d9b27a; } }
 @media (prefers-color-scheme: dark) { :root { --by-code: #9aa6b1; --by-ai: #e3b062; } }
 .by-code { --by: var(--by-code); } .by-ai { --by: var(--by-ai); } .by-human { --by: var(--by-human); }
 .how .back { margin-bottom: 14px; font-size: var(--fs-small); font-weight: 500; }
