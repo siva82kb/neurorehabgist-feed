@@ -24,7 +24,7 @@ function setRange(range) {
 function rowHtml(p) {
   const authors = p.authors.slice(0, 2).join(", ") + (p.authors.length > 2 ? ", et al." : "");
   // Who and where in grey; the kind of study stands out, since that is what people scan for.
-  const details = [esc(authors), p.journal && `<i class="journal">${esc(p.journal)}</i>`,
+  const details = [esc(authors), p.journal && `<span class="journal">${esc(p.journal)}</span>`,
                    p.pub_date && `<span class="date">${esc(p.pub_date)}</span>`,
                    p.study_type && `<span class="kind">${esc(p.study_type)}</span>`].filter(Boolean).join(" · ");
   return `<article class="row">
