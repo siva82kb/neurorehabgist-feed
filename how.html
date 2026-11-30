@@ -67,13 +67,15 @@
         <ul>
           <li><b>PubMed:</b> 18 keyword searches, one per topic or group of journals. Each is a fixed
             set of keywords; all are listed below.</li>
-          <li><b>bioRxiv and medRxiv:</b> every new preprint is fetched, then filtered with the same keywords.</li>
+          <li><b>bioRxiv and medRxiv:</b> every new preprint is fetched, then filtered with each topic's keywords.</li>
           <li><b>arXiv:</b> new papers in 6 categories (cs.RO, cs.HC, q-bio.NC, eess.SP, eess.SY, physics.med-ph), filtered the same way.</li>
           <li><b>Engineering journals PubMed indexes poorly</b> (IEEE Access, IEEE Robot Autom Lett, IEEE Trans Med Robot Bionics, IEEE Sensors J, IEEE Trans Robot, Wearable Technologies): new articles
             from Crossref, their abstracts from OpenAlex.</li>
         </ul>
-        <p>Every search requires a movement term (gait, upper limb, balance…) together with a neurological
-          or rehabilitation context (stroke, spinal cord injury, cerebral palsy, Parkinson's…).</p>
+        <p>The topic searches require a movement term (gait, upper limb, balance…) together with a
+          neurological or rehabilitation context (stroke, spinal cord injury, cerebral palsy, Parkinson's…).
+          Inside a few trusted journals the rules are looser: in the core neurorehabilitation journals, any
+          paper about movement is taken.</p>
         <p class="limit"><b>Limit.</b> A paper no search catches never reaches the next step. If you
           notice one, <a href="./#feedback">tell me</a>.</p>
         <details>
@@ -151,11 +153,12 @@
       <section class="detail" id="step-score">
         <p class="eyebrow by-ai">Step 3 · Claude AI</p>
         <h2>Score and tag</h2>
-        <p>Claude (<code>claude-sonnet-5-5</code>) reads each new paper's title and abstract, once, against
-          SB's written scope and scoring guide. It returns:</p>
+        <p>Claude (<code>claude-sonnet-5-5</code>) reads each new paper's title and abstract against SB's
+          written scope and scoring guide, one paper at a time. It returns:</p>
         <ul>
           <li><b>A score from 0 to 10:</b> how likely SB is to want the paper. 0–2 means out of scope.</li>
-          <li><b>Tags:</b> study type, sample size, population, body area. These are the tags you see on the page.</li>
+          <li><b>Tags:</b> study type, sample size, population, and movement domain (upper limb, gait, balance…).
+            These are the tags you see on the page.</li>
           <li><b>A short private note:</b> what the paper does, and what to be skeptical of.</li>
           <li><b>Highlights:</b> the phrases in the abstract that matter for a quick decision, copied word for word.</li>
         </ul>
@@ -182,7 +185,7 @@
         <h2>Build the day's list</h2>
         <p>The list is kept short enough to read properly in about fifteen minutes.</p>
         <ul>
-          <li><b>The top 40</b> new papers by Claude's score.</li>
+          <li><b>The top 40</b> by Claude's score, among all papers SB has not yet been shown.</li>
           <li><b>Plus 3 picked at random</b> from everything below that line, unmarked. They
             show how often the scoring ranks a good paper low.</li>
           <li><b>Conference proceedings are spread out.</b> EMBC and ICORR reach PubMed hundreds
@@ -251,12 +254,14 @@
         <p>Claude's score is stored next to SB's label for every paper, so how well the two agree is
           measured, not assumed.</p>
         <ul>
-          <li><b>Missed by the scoring:</b> a yes on a random paper is one the score would have hidden.
-            These go back into the scoring guide <span class="to">(to step 3)</span>.</li>
+          <li><b>Ranked too low by the scoring:</b> a yes on a random paper is one the score had put near
+            the bottom. These go back into the scoring guide <span class="to">(to step 3)</span>.</li>
           <li><b>Missed by the searches:</b> papers readers or SB find elsewhere show which search to fix
             <span class="to">(to step 1)</span>. They go into SB's list, never straight into the feed.</li>
-          <li><b>Reasons for each no</b> are gathered every few weeks into the written criteria.</li>
-          <li><b>Every two weeks,</b> SB audits a sample of what was published, rejected and drawn at random.</li>
+          <li><b>Reasons for each no</b> are gathered into the written criteria, which are revised as they
+            accumulate.</li>
+          <li><b>Audits:</b> the plan is for SB to re-check, every two weeks, a sample of what was published,
+            rejected and drawn at random.</li>
         </ul>
         <p class="limit"><b>No automatic publishing.</b> The AI does not choose what appears here. That
           would be considered only if it agreed with SB's labels almost always, over several audits.</p>
@@ -270,8 +275,11 @@
         <li><b>What the AI never decides:</b> which papers exist, and which are published.</li>
         <li><b>What a yes means:</b> SB thought the paper worth a look, from its abstract. Read the paper before relying on it.</li>
       </ul>
-      <p>The searches and criteria are still being tuned, so this page changes with them. It is built
-        from the same files the pipeline runs on.</p>
+      <p>SB has been reviewing papers since 2 Nov 2026; the Gist has been public since
+        1 Dec 2026. The searches and criteria keep being revised as gaps turn up, and this page is
+        rebuilt from the files the pipeline runs on, so it always describes what currently runs.</p>
+      <p>Spotted a missed paper, a wrong tag or anything else?
+        <a href="./#feedback">Tell me</a>; that is how this gets better.</p>
     </section>
   </main>
 
