@@ -225,3 +225,37 @@ code { font-family: var(--mono); font-size: 0.9em; padding: 2px 5px; border-radi
 .quick button.on { background: var(--btn); border-color: var(--btn); color: var(--btn-ink); }
 .weeks { list-style: none; padding: 0; }
 .paper[hidden], .issue[hidden] { display: none; }
+
+/* The archive of weekly issues (weeks/): one row per week, by year. */
+.archive-list { padding-bottom: 24px; }
+.archive-list::before { content: ""; display: block; border-top: 1px solid var(--rule); margin-bottom: 20px; }
+.year { margin-top: 36px; }
+.year h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin-bottom: 8px; font-size: var(--fs-h2); font-weight: 700; }
+.year h2 span { font-size: var(--fs-label); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.week-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 24px; padding: 13px 0; border-top: 1px solid var(--rule); color: var(--ink); text-decoration: none; }
+.week-row:hover .when { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.week-row .when { font-size: var(--fs-h3); font-weight: 600; letter-spacing: -0.01em; }
+.week-row .when small { margin-left: 10px; font-size: var(--fs-small); font-weight: 400; color: var(--muted); letter-spacing: 0; }
+.week-row .what { font-size: var(--fs-small); color: var(--muted); }
+.week-row .what b { color: var(--accent); font-weight: 600; }
+.week-row.now { padding: 14px 18px; border: 1px solid var(--rule); border-left: 3px solid var(--accent); border-radius: 4px; background: var(--soft); }
+/* The calendar: the twelve months as columns across the page, each month's weeks stacked under it. */
+.months { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px 6px; padding-top: 10px; border-top: 1px solid var(--rule); }
+.month { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.mname { padding-bottom: 4px; font-size: var(--fs-label); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.month.none .mname { opacity: 0.45; }
+.wk { display: flex; flex-direction: column; padding: 4px 7px; border: 1px solid var(--rule); border-radius: 4px; line-height: 1.3; color: var(--ink); text-decoration: none; white-space: nowrap; overflow: hidden; }
+.wk:hover { border-color: var(--accent); color: var(--accent); }
+.wk b { font-size: var(--fs-small); font-weight: 600; }
+.wk small { font-size: 11px; color: var(--muted); }
+.wk.noted { border-left: 3px solid var(--accent); padding-left: 5px; }
+.legend { display: flex; align-items: center; gap: 8px; margin-top: 18px; font-size: var(--fs-small); color: var(--muted); }
+.wk.demo { width: 22px; height: 18px; padding: 0; }
+@media (max-width: 900px) { .months { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .months { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* Year buttons above the calendar: each year has its own address (weeks/<year>/). */
+.years { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.years a { padding: 6px 16px; border: 1px solid var(--rule); border-radius: 4px; font-size: var(--fs-body); font-weight: 600; color: var(--ink); text-decoration: none; }
+.years a:hover { border-color: var(--accent); color: var(--accent); }
+.years a.on { background: var(--btn); border-color: var(--btn); color: var(--btn-ink); }
+.years + .year { margin-top: 20px; }
