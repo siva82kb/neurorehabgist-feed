@@ -54,6 +54,11 @@
       <p class="summary"><span id="count">29 papers</span></p>
       <div id="issues">
         
+        <section class="issue" data-day="2026-11-09">
+          <h2>Monday 9 November <span>No papers picked</span></h2>
+          
+        </section>
+        
         <section class="issue" data-day="2026-11-10">
           <h2>Tuesday 10 November <span>6 papers</span></h2>
           
@@ -1202,7 +1207,7 @@ ER  -
           <li><a href="../../weeks/2026/2026-11-02.html">2 to 8 Nov 2026</a> · 41 papers</li>
           
         </ul>
-        <p>A new page appears each Monday for the week just ended. Citations are in Vancouver style, built from
+        <p>A new page appears each Sunday, once that day's papers are reviewed, for the week ending that day. Citations are in Vancouver style, built from
           the journal's own record, so check them before you rely on them; the RIS and BibTeX options work with
           Zotero, Mendeley and EndNote.</p>
       </section>
@@ -1213,7 +1218,7 @@ ER  -
         <div class="wide"><span class="flabel">Day</span>
           <div class="quick" id="days">
             <button type="button" data-day="" class="on">All week</button>
-            <button type="button" data-day="2026-11-10">Tue 10</button><button type="button" data-day="2026-11-11">Wed 11</button><button type="button" data-day="2026-11-12">Thu 12</button><button type="button" data-day="2026-11-13">Fri 13</button><button type="button" data-day="2026-11-14">Sat 14</button><button type="button" data-day="2026-11-15">Sun 15</button>
+            <button type="button" data-day="2026-11-09">Mon 9</button><button type="button" data-day="2026-11-10">Tue 10</button><button type="button" data-day="2026-11-11">Wed 11</button><button type="button" data-day="2026-11-12">Thu 12</button><button type="button" data-day="2026-11-13">Fri 13</button><button type="button" data-day="2026-11-14">Sat 14</button><button type="button" data-day="2026-11-15">Sun 15</button>
           </div>
         </div>
         <label class="wide">Topic
@@ -1250,12 +1255,14 @@ ER  -
           p.hidden = !ok;
           n += ok;
         });
-        issue.hidden = n === 0;
+        // A day with no papers stays visible, saying so, unless a topic or search is set.
+        const empty = !issue.querySelector(".paper");
+        issue.hidden = empty ? !!(state.topic || state.q || (state.day && issue.dataset.day !== state.day)) : n === 0;
         shown += n;
       });
       document.getElementById("count").textContent =
         shown === papers.length ? `${shown} paper${shown !== 1 ? "s" : ""}` : `${shown} of ${papers.length} papers`;
-      document.getElementById("none").hidden = shown > 0;
+      document.getElementById("none").hidden = [...document.querySelectorAll(".issue")].some((i) => !i.hidden);
     }
 
     document.getElementById("days").addEventListener("click", (e) => {

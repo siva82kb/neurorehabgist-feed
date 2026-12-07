@@ -54,6 +54,11 @@
       <p class="summary"><span id="count">41 papers</span></p>
       <div id="issues">
         
+        <section class="issue" data-day="2026-11-02">
+          <h2>Monday 2 November <span>No papers picked</span></h2>
+          
+        </section>
+        
         <section class="issue" data-day="2026-11-03">
           <h2>Tuesday 3 November <span>16 papers</span></h2>
           
@@ -1690,6 +1695,11 @@ ER  -
           
         </section>
         
+        <section class="issue" data-day="2026-11-08">
+          <h2>Sunday 8 November <span>No papers picked</span></h2>
+          
+        </section>
+        
         <p class="empty" id="none" hidden>No papers match.</p>
       </div>
 
@@ -1703,7 +1713,7 @@ ER  -
           <li><b>2 to 8 Nov 2026</b> · 41 papers</li>
           
         </ul>
-        <p>A new page appears each Monday for the week just ended. Citations are in Vancouver style, built from
+        <p>A new page appears each Sunday, once that day's papers are reviewed, for the week ending that day. Citations are in Vancouver style, built from
           the journal's own record, so check them before you rely on them; the RIS and BibTeX options work with
           Zotero, Mendeley and EndNote.</p>
       </section>
@@ -1714,7 +1724,7 @@ ER  -
         <div class="wide"><span class="flabel">Day</span>
           <div class="quick" id="days">
             <button type="button" data-day="" class="on">All week</button>
-            <button type="button" data-day="2026-11-03">Tue 3</button><button type="button" data-day="2026-11-04">Wed 4</button><button type="button" data-day="2026-11-05">Thu 5</button><button type="button" data-day="2026-11-06">Fri 6</button><button type="button" data-day="2026-11-07">Sat 7</button>
+            <button type="button" data-day="2026-11-02">Mon 2</button><button type="button" data-day="2026-11-03">Tue 3</button><button type="button" data-day="2026-11-04">Wed 4</button><button type="button" data-day="2026-11-05">Thu 5</button><button type="button" data-day="2026-11-06">Fri 6</button><button type="button" data-day="2026-11-07">Sat 7</button><button type="button" data-day="2026-11-08">Sun 8</button>
           </div>
         </div>
         <label class="wide">Topic
@@ -1751,12 +1761,14 @@ ER  -
           p.hidden = !ok;
           n += ok;
         });
-        issue.hidden = n === 0;
+        // A day with no papers stays visible, saying so, unless a topic or search is set.
+        const empty = !issue.querySelector(".paper");
+        issue.hidden = empty ? !!(state.topic || state.q || (state.day && issue.dataset.day !== state.day)) : n === 0;
         shown += n;
       });
       document.getElementById("count").textContent =
         shown === papers.length ? `${shown} paper${shown !== 1 ? "s" : ""}` : `${shown} of ${papers.length} papers`;
-      document.getElementById("none").hidden = shown > 0;
+      document.getElementById("none").hidden = [...document.querySelectorAll(".issue")].some((i) => !i.hidden);
     }
 
     document.getElementById("days").addEventListener("click", (e) => {

@@ -969,7 +969,7 @@ ER  -
           <li><a href="../../weeks/2026/2026-11-02.html">2 to 8 Nov 2026</a> · 41 papers</li>
           
         </ul>
-        <p>A new page appears each Monday for the week just ended. Citations are in Vancouver style, built from
+        <p>A new page appears each Sunday, once that day's papers are reviewed, for the week ending that day. Citations are in Vancouver style, built from
           the journal's own record, so check them before you rely on them; the RIS and BibTeX options work with
           Zotero, Mendeley and EndNote.</p>
       </section>
@@ -1017,12 +1017,14 @@ ER  -
           p.hidden = !ok;
           n += ok;
         });
-        issue.hidden = n === 0;
+        // A day with no papers stays visible, saying so, unless a topic or search is set.
+        const empty = !issue.querySelector(".paper");
+        issue.hidden = empty ? !!(state.topic || state.q || (state.day && issue.dataset.day !== state.day)) : n === 0;
         shown += n;
       });
       document.getElementById("count").textContent =
         shown === papers.length ? `${shown} paper${shown !== 1 ? "s" : ""}` : `${shown} of ${papers.length} papers`;
-      document.getElementById("none").hidden = shown > 0;
+      document.getElementById("none").hidden = [...document.querySelectorAll(".issue")].some((i) => !i.hidden);
     }
 
     document.getElementById("days").addEventListener("click", (e) => {
