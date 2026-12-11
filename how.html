@@ -31,7 +31,7 @@
         <a href="https://siva82kb.github.io" title="Sivakumar Balasubramanian">SB</a> reads the day's list and says yes or no. Only the yeses are published.
         Select a step to see exactly what happens in it.</p>
       <p class="funnel" aria-label="Numbers since 2 Nov 2026">
-        <span><b>748</b> papers found</span>
+        <span><b>777</b> papers found</span>
         <span><b>748</b> read by SB</span>
         <span><b>158</b> picked</span>
         <span class="since">since 2 Nov 2026</span>
@@ -73,9 +73,11 @@
             from Crossref, their abstracts from OpenAlex.</li>
           <li><b>Conference proceedings:</b> EMBC and ICORR, through PubMed, which adds each
             year's proceedings in one batch. Other conferences are not searched yet.</li>
-          <li><b>Author watch:</b> every new paper by Laura Marchal-Crespo, from OpenAlex,
-            wherever it appears, including preprints posted only on ResearchGate, which no other source
-            reaches. These are not filtered by keywords; some have no abstract, and are scored on their title.</li>
+          <li><b>ResearchGate:</b> every new preprint posted there, about 200 a day on every subject, through
+            DataCite. ResearchGate gives no abstracts, so keywords can't pick them out: Claude AI reads each title
+            against the written scope, and the ones that could be in scope join SB's list, scored on their
+            title. The rest are kept, and a sample is re-checked each day against any later version with an
+            abstract, so papers the title check wrongly passed over are found and added late.</li>
         </ul>
         <p>The topic searches require a movement term (gait, upper limb, balance…) together with a
           neurological or rehabilitation context (stroke, spinal cord injury, cerebral palsy, Parkinson's…).
@@ -128,6 +130,19 @@
           
           <details class="query"><summary>Movement science journals</summary><code>((&#34;Hum Mov Sci&#34;[ta] OR &#34;J Mot Behav&#34;[ta]) AND (motor[tiab] OR movement*[tiab] OR &#34;upper limb*&#34;[tiab] OR &#34;upper extremit*&#34;[tiab] OR &#34;lower limb*&#34;[tiab] OR &#34;lower extremit*&#34;[tiab] OR &#34;arm function&#34;[tiab] OR &#34;arm use&#34;[tiab] OR &#34;arm movement*&#34;[tiab] OR &#34;hand function&#34;[tiab] OR dexterity[tiab] OR grasp*[tiab] OR grip[tiab] OR reaching[tiab] OR finger*[tiab] OR wrist[tiab] OR elbow[tiab] OR shoulder[tiab] OR ankle[tiab] OR knee[tiab] OR gait[tiab] OR walk*[tiab] OR balance[tiab] OR postur*[tiab] OR spastic*[tiab] OR paresis[tiab] OR hemipare*[tiab] OR &#34;Motor Activity&#34;[mh] OR &#34;Gait&#34;[mh] OR &#34;Postural Balance&#34;[mh] OR &#34;Upper Extremity&#34;[mh] OR &#34;Lower Extremity&#34;[mh]) AND (((stroke[tiab] OR &#34;spinal cord injur*&#34;[tiab] OR &#34;brain injur*&#34;[tiab] OR &#34;cerebral palsy&#34;[tiab] OR &#34;multiple sclerosis&#34;[tiab] OR parkinson*[tiab] OR hemipare*[tiab] OR hemipleg*[tiab] OR tetrapleg*[tiab] OR parapleg*[tiab] OR &#34;neurological disorder*&#34;[tiab] OR &#34;neurologic* patient*&#34;[tiab]) OR neurorehabilitat*[tiab] OR &#34;Neurological Rehabilitation&#34;[mh] OR &#34;motor rehabilitation&#34;[tiab] OR &#34;motor recovery&#34;[tiab]) OR rehabilitat*[tiab])) NOT (policy[ti] OR policies[ti])</code></details>
           
+        </details>
+        <details id="changes">
+          <summary>Changes to the searches, by date</summary>
+          <p>Every change to the searches, the sources or the written scope, newest first, with what prompted it.</p>
+          <ul class="changes">
+            <li><b>10 Dec 2026:</b> New source: ResearchGate preprints, through DataCite. ResearchGate gives no abstracts, so Claude AI reads each title against the written scope and the likely relevant ones join SB&#39;s list; the rest are kept and a sample is re-checked later against versions with abstracts. Prompted by a missed preprint on a low-cost hand trainer, posted only on ResearchGate.</li>
+            <li><b>10 Dec 2026:</b> The technology search no longer needs a movement word, and it now matches &#34;neurorehabilitation technology&#34;. The robotics search counts physiotherapy and occupational therapy as a rehabilitation context. The written scope now includes neurorehabilitation technology even when no movement or task is named. Prompted by two missed arXiv preprints: a co-design workshop with stroke survivors, and arm posture estimation for robot-aided physiotherapy.</li>
+            <li><b>6 Dec 2026:</b> Every paper in JMIR Rehabilitation and Assistive Technologies is now taken. The written scope now includes rehabilitation technology that applies to movement neurorehabilitation even when no neurological condition is named. Prompted by a missed scoping review on AI for motivation and adherence in telerehabilitation. The robotics search also gained SB&#39;s Google Scholar alert for robot-assisted arm therapy after stroke.</li>
+            <li><b>27 Nov 2026:</b> New topics: movement assessment, computational neurorehabilitation, precision neurorehabilitation, causal inference, neuromodulation and neuroimaging, each only in the context of movement neurorehabilitation; the causal inference search requires a rehabilitation word, because without it it was flooded by stroke and Parkinson&#39;s epidemiology. Functional electrical stimulation broadened to electrical stimulation. Journal groups added for rehabilitation, neurology, engineering and movement science journals, and the ICORR and EMBC proceedings.</li>
+            <li><b>5 Nov 2026:</b> Two sources added: arXiv (robotics, human-computer interaction, neuroscience, signal processing, systems and medical physics categories), and Crossref with OpenAlex for engineering journals that PubMed indexes poorly (IEEE Access, Robotics and Automation Letters, Transactions on Medical Robotics and Bionics, and others).</li>
+            <li><b>2 Nov 2026:</b> Searches start: PubMed topic searches (motor neurorehabilitation, its science, movement analysis, rehabilitation technology, robotics, sensors, functional electrical stimulation) and the core neurorehabilitation journals, plus bioRxiv and medRxiv.</li>
+            
+          </ul>
         </details>
       </section>
 
@@ -306,7 +321,8 @@
       </ul>
       <h2>In short</h2>
       <ul>
-        <li><b>What the AI decides:</b> the order in which SB reads the papers, and the tags.</li>
+        <li><b>What the AI decides:</b> the order in which SB reads the papers, the tags, and which
+          ResearchGate preprints reach SB's list (from their titles, since ResearchGate gives no abstracts).</li>
         <li><b>What the AI never decides:</b> which papers exist, and which are published.</li>
         <li><b>What a yes means:</b> SB thought the paper worth a look, from its abstract. Read the paper before relying on it.</li>
       </ul>
@@ -319,7 +335,7 @@
   </main>
 
   <footer class="wrap foot">
-    <span>Updated 10 Dec 2026</span>
+    <span>Updated 11 Dec 2026</span>
     <span><a href="./">Neurorehab Gist</a> · <a href="https://siva82kb.github.io">Sivakumar Balasubramanian</a></span>
   </footer>
 
