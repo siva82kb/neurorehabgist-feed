@@ -31,7 +31,7 @@
         <a href="https://siva82kb.github.io" title="Sivakumar Balasubramanian">SB</a> reads the day's list and says yes or no. Only the yeses are published.
         Select a step to see exactly what happens in it.</p>
       <p class="funnel" aria-label="Numbers since 2 Nov 2026">
-        <span><b>777</b> papers found</span>
+        <span><b>816</b> papers found</span>
         <span><b>777</b> read by SB</span>
         <span><b>160</b> picked</span>
         <span class="since">since 2 Nov 2026</span>
@@ -55,7 +55,7 @@
       
   <button type="button" class="node by-code" id="node-search" data-step="search" aria-controls="step-search" aria-expanded="false">
     <span class="num">1</span>
-    <span class="text"><b>Search</b><span>New papers from 6 sources, every day</span></span>
+    <span class="text"><b>Search</b><span>New papers from 7 sources, every day</span></span>
     <span class="by">Code</span>
   </button>
   
@@ -69,6 +69,8 @@
             set of keywords; all are listed below.</li>
           <li><b>bioRxiv and medRxiv:</b> every new preprint is fetched, then filtered with each topic's keywords.</li>
           <li><b>arXiv:</b> new papers in 6 categories (cs.RO, cs.HC, q-bio.NC, eess.SP, eess.SY, physics.med-ph), filtered the same way.</li>
+          <li><b>Other preprint servers</b> (Research Square, Preprints.org, JMIR Preprints, OSF Preprints, engrXiv): every new
+            preprint, through Crossref, filtered the same way. Only first versions: revisions are not new papers.</li>
           <li><b>Engineering journals PubMed indexes poorly</b> (IEEE Access, IEEE Robot Autom Lett, IEEE Trans Med Robot Bionics, IEEE Sensors J, IEEE Trans Robot, Wearable Technologies): new articles
             from Crossref, their abstracts from OpenAlex.</li>
           <li><b>Conference proceedings:</b> EMBC and ICORR, through PubMed, which adds each
@@ -135,6 +137,7 @@
           <summary>Changes to the searches, by date</summary>
           <p>Every change to the searches, the sources or the written scope, newest first, with what prompted it.</p>
           <ul class="changes">
+            <li><b>11 Dec 2026:</b> New sources: Research Square, Preprints.org, JMIR Preprints, OSF Preprints and engrXiv, through Crossref, filtered with the same keywords as bioRxiv. In a test week Research Square and Preprints.org gave about ten relevant preprints between them, including Springer and BMC journals&#39; &#34;In Review&#34; preprints. Asked for by SB. TechRxiv is not included: it has registered nothing with Crossref since March 2026.</li>
             <li><b>10 Dec 2026:</b> New source: ResearchGate preprints, through DataCite. ResearchGate gives no abstracts, so Claude AI reads each title against the written scope and the likely relevant ones join SB&#39;s list; the rest are kept and a sample is re-checked later against versions with abstracts. Prompted by a missed preprint on a low-cost hand trainer, posted only on ResearchGate.</li>
             <li><b>10 Dec 2026:</b> The technology search no longer needs a movement word, and it now matches &#34;neurorehabilitation technology&#34;. The robotics search counts physiotherapy and occupational therapy as a rehabilitation context. The written scope now includes neurorehabilitation technology even when no movement or task is named. Prompted by two missed arXiv preprints: a co-design workshop with stroke survivors, and arm posture estimation for robot-aided physiotherapy.</li>
             <li><b>6 Dec 2026:</b> Every paper in JMIR Rehabilitation and Assistive Technologies is now taken. The written scope now includes rehabilitation technology that applies to movement neurorehabilitation even when no neurological condition is named. Prompted by a missed scoping review on AI for motivation and adherence in telerehabilitation. The robotics search also gained SB&#39;s Google Scholar alert for robot-assisted arm therapy after stroke.</li>
@@ -335,7 +338,7 @@
   </main>
 
   <footer class="wrap foot">
-    <span>Updated 11 Dec 2026</span>
+    <span>Updated 12 Dec 2026</span>
     <span><a href="./">Neurorehab Gist</a> · <a href="https://siva82kb.github.io">Sivakumar Balasubramanian</a></span>
   </footer>
 
